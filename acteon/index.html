@@ -164,6 +164,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
 .btn{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:0 26px;border-radius:999px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}
 @media (max-width:600px){.lb.node{font-size:9px;padding:3px 6px}.lb.phr{font-size:14px}.ctrls{right:10px;bottom:10px}}
 @media (prefers-reduced-motion:reduce){.title,.cap{transition:none}}
+@media (max-width:480px){.brands{gap:14px;flex-wrap:nowrap}.wm{font-size:12px;gap:8px;letter-spacing:.22em}.wm svg{width:20px;height:20px}.brands img{height:20px}.brands .x{font-size:18px}
+  .lb.pill{font-size:10.5px;padding:3px 8px}.lb.hdr{font-size:10px;letter-spacing:.12em}.snip{width:calc(100vw - 40px)}.lb.same b{font-size:16px}
+  .ca{font-size:14.5px;line-height:1.5}.cq{font-size:17px}
+  .snip{padding:7px 10px 8px 34px}.snip i{top:8px;left:9px}.snip b{margin-bottom:1px}.snip span{font-size:12.5px;line-height:1.32}.snip code{margin-top:2px}
+  .btn{font-size:11px;letter-spacing:.1em;padding:0 18px}}
+@media (max-height:500px) and (orientation:landscape){#sub{display:none}#line{font-size:24px}#kicker{margin-bottom:6px}.cap{top:12px}
+  .card{padding:12px 16px}.cq{font-size:15px}.ca{font-size:13px;margin-top:8px;padding-top:8px;line-height:1.45}.chips{margin-top:6px}.meta{margin-top:6px}.lb.ant{font-size:34px}}
 </style>
 </head>
 <body>
@@ -222,12 +229,14 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
   const N = " ";
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const cv = $("cv"), ctx = cv.getContext("2d");
-  let W = 0, H = 0, S = 1;
+  let W = 0, H = 0, S = 1, VERT = false, WARP = null;
   function resize() {
     const d = Math.min(2, devicePixelRatio || 1);
     W = innerWidth; H = innerHeight;
     cv.width = Math.round(W * d); cv.height = Math.round(H * d); cv.style.width = W + "px"; cv.style.height = H + "px"; ctx.setTransform(d, 0, 0, d, 0, 0);
-    S = Math.min(W / 1300, H / 840);
+    VERT = W < 700 && H > W * 1.15;
+    S = VERT ? Math.min(W / 620, H / 1150) : Math.min(W / 1300, H / 840);
+    if (WARP) WARP();
     ctx.fillStyle = "#070605"; ctx.fillRect(0, 0, W, H);
   }
   resize(); addEventListener("resize", resize);
@@ -257,6 +266,14 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
   const EDGES = [[0, 1], [0, 2], [1, 3], [1, 4], [4, 5], [3, 5], [5, 6], [3, 7], [7, 6], [7, 8], [2, 7]];
   const HOT = new Set([0, 2, 5, 6]); // Distributeurs→Ventes→Production→Achats→Fournisseurs
   const CL = [["Retards fournisseurs", -270, -70, 60], ["Engagements clients", 240, -95, -80], ["Non-conformités", -160, 170, -120], ["Prix & concurrence", 290, 150, 100], ["Réglementation MDR", 30, 0, 230]];
+  // Portrait : la carte et les vecteurs s'étirent en hauteur plutôt qu'en largeur
+  const NODES0 = NODES.map(n => n.slice()), CL0 = CL.map(c => c.slice());
+  WARP = () => {
+    const ax = VERT ? .68 : 1, ay = VERT ? 1.55 : 1, bx = VERT ? .55 : 1, by = VERT ? 1.65 : 1;
+    NODES.forEach((n, i) => { n[1] = NODES0[i][1] * ax; n[2] = NODES0[i][2] * ay; n[3] = NODES0[i][3] * ax; });
+    CL.forEach((c, i) => { c[1] = CL0[i][1] * bx; c[2] = CL0[i][2] * by; c[3] = CL0[i][3] * bx; });
+  };
+  WARP();
   let yaw = 0, pitch = .2, pitchT = .2, cyF = .56, cyT = .56, yawGoal = null;
   let mode = "chaos", wob = 18, alphaMul = .5, trail = .22, yawSpeed = 1;
   function setChaos(init) {
@@ -285,7 +302,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
   }
   function setVectors() {
     P.forEach(p => {
-      const c = CL[Math.floor(rnd() * CL.length)], g = () => (rnd() + rnd() + rnd() + rnd() - 2) * 46;
+      const c = CL[Math.floor(rnd() * CL.length)], g = () => (rnd() + rnd() + rnd() + rnd() - 2) * (VERT ? 34 : 46);
       if (rnd() < .9) { p.tx = c[1] + g(); p.ty = c[2] + g(); p.tz = c[3] + g(); } else { p.tx = (rnd() * 2 - 1) * 520; p.ty = (rnd() * 2 - 1) * 320; p.tz = (rnd() * 2 - 1) * 420; }
       p.e = -1;
     });
@@ -372,22 +389,34 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
     { n: 4, side: 1, dy: 46, m: "Base SQL · ERP", t: "40 unités bloquées · Ibérie 26 · DACH 14", c: "statut = 'attente composants'" }
   ];
   const BM = $("beams");
-  function clearSnips() { LB.querySelectorAll(".snip").forEach(e => e.remove()); BM.innerHTML = ""; }
+  let snipY = 0, sideY = {};
+  function clearSnips() { LB.querySelectorAll(".snip").forEach(e => e.remove()); BM.innerHTML = ""; snipY = 0; sideY = {}; }
   function think(t) { const e = $("think"); e.textContent = t; e.classList.add("on"); e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 }); }
   function snip(d) {
-    const o = proj(0, sphereY, 0), off = Math.min(W * .33, 440);
-    const x = W / 2 + d.side * off, y = o[1] + d.dy * Math.max(.8, Math.min(1, S));
+    const o = proj(0, sphereYT, 0), off = Math.min(W * .33, 440);
+    const x = W / 2 + d.side * off; let y = o[1] + d.dy * Math.max(.8, Math.min(1, S));
     const e = document.createElement("div"); e.className = "snip";
     const i = document.createElement("i"); i.textContent = d.n; e.appendChild(i);
     const b = document.createElement("b"); b.textContent = d.m; e.appendChild(b);
     const sp = document.createElement("span"); sp.textContent = d.t; e.appendChild(sp);
     if (d.c) { const c = document.createElement("code"); c.textContent = d.c; e.appendChild(c); }
     LB.appendChild(e);
+    { const eh = e.offsetHeight, top = capHide ? 8 : $("cap").getBoundingClientRect().bottom + 8; y = Math.max(y, top + eh / 2, (sideY[d.side] || 0) + eh / 2 + 6); y = Math.min(y, H - eh / 2 - 8); sideY[d.side] = y + eh / 2; }
+    if (VERT) {
+      // portrait : les extraits sortent de l'orbe et s'empilent dessous
+      const h = e.offsetHeight, r0 = sphereRT * S, top0 = o[1] + r0 + 16;
+      if (!snipY) snipY = top0;
+      const vx = W / 2 + (d.n % 2 ? -8 : 8), vy = snipY + h / 2; snipY += h + 8;
+      e.style.transform = "translate(" + o[0].toFixed(1) + "px," + o[1].toFixed(1) + "px) translate(-50%,-50%) scale(.3)";
+      after(30, () => { e.style.transition = "transform .8s cubic-bezier(.2,.8,.2,1), opacity .5s ease"; e.style.opacity = 1; e.style.transform = "translate(" + vx.toFixed(1) + "px," + vy.toFixed(1) + "px) translate(-50%,-50%)"; });
+      e._x = vx; e._y = vy;
+      return e;
+    }
     e.style.transform = "translate(" + (x - d.side * 30).toFixed(1) + "px," + y.toFixed(1) + "px) translate(-50%,-50%)";
     after(30, () => { e.style.transition = "transform .7s cubic-bezier(.2,.8,.2,1), opacity .5s ease"; e.style.opacity = 1; e.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) translate(-50%,-50%)"; });
     BM.setAttribute("viewBox", "0 0 " + W + " " + H);
     const half = Math.min(150, W * .17), x2 = x - d.side * half;
-    const dx = x2 - o[0], dy = y - o[1], dl = Math.hypot(dx, dy) || 1, rr = 92 * o[2] * S, x1 = o[0] + dx / dl * rr, y1 = o[1] + dy / dl * rr, len = Math.hypot(x2 - x1, y - y1);
+    const dx = x2 - o[0], dy = y - o[1], dl = Math.hypot(dx, dy) || 1, rr = sphereRT * 1.07 * o[2] * S, x1 = o[0] + dx / dl * rr, y1 = o[1] + dy / dl * rr, len = Math.hypot(x2 - x1, y - y1);
     const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
     [["x1", x1], ["y1", y1], ["x2", x2], ["y2", y]].forEach(([k, v]) => l.setAttribute(k, v.toFixed(1)));
     l.style.strokeDasharray = len; l.style.strokeDashoffset = len; BM.appendChild(l);
@@ -541,13 +570,29 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
     mode = "etl"; wob = 1; alphaMul = .34; trail = .38; yawSpeed = 0; pitchT = 0; cyT = .61; yawGoal = Math.round(yaw / (Math.PI * 2)) * Math.PI * 2;
     etlCap = 0; etlCapT = .4; etlOn = 1;
   }
+  // Portrait : Extraire → Transformer → Charger de haut en bas
+  const EL = { capB: 0, y0: 0, yC: 0, cx: 1, fy: 1, hs: 56 };
+  function etlLay() {
+    const cb = $("cap").getBoundingClientRect().bottom;
+    EL.capB = EL.capB ? EL.capB + (cb - EL.capB) * .08 : cb;
+    EL.hs = Math.min(56, W * .15, H * .07);
+    EL.y0 = EL.capB + 94;
+    EL.yC = H - 96 - 62 - EL.hs - 6;
+    EL.cx = (W / 2 - 46) / 180;
+    EL.fy = (EL.yC - EL.y0) / (CXS - EX0);
+  }
+  const Vs = (x, y) => [W / 2 + y * EL.cx, EL.y0 + (x - EX0) * EL.fy];
+  const toWorld = (sx, sy) => [(sx - W / 2) / S, (sy - H * cyF) / S];
+  const pillPos = i => VERT ? [W / 2 + SYS[i][1] * EL.cx, EL.capB + 46 + (i % 2) * 28] : (() => { const q = proj(EX0, SYS[i][1], 0); return [q[0] - 14, q[1]]; })();
   function etlTarget(p) {
     const t = p.et, sy = SYS[p.si][1];
     let x, y, z;
     if (t < .42) { const u = t / .42, w = Math.sin(u * Math.PI); x = EX0 + (PX - 20 - EX0) * u; y = sy + (p.my - sy) * u + w * (p.j[3] * 2.2 + Math.sin(clock * .004 + p.ph * 5) * 16); z = p.j[4] * 2 * w; }
     else if (t < .5) { const u = (t - .42) / .08; x = PX - 20 + 40 * u; y = p.my + (p.gy - p.my) * u; z = 0; }
     else if (t < .75) { const u = (t - .5) / .25; x = PX + 20 + (OX - PX - 20) * u; y = p.gy; z = 0; }
-    else { const u = (t - .75) / .25; x = OX + (CXS + p.j[0] * .9 - OX) * u; y = p.gy + (p.j[1] * .9 - p.gy) * u; z = p.j[2] * .9 * u; }
+    else { const u = (t - .75) / .25; x = OX + (CXS + p.j[0] * .9 - OX) * u; y = p.gy + (p.j[1] * .9 - p.gy) * u; z = p.j[2] * .9 * u;
+      if (VERT) { const a = Vs(OX, p.gy), m = EL.hs / 90, b = [W / 2 + p.j[1] * .9 * m, EL.yC + p.j[0] * .9 * m], w = toWorld(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u); p.tx = w[0]; p.ty = w[1]; p.tz = z * .15; return; } }
+    if (VERT) { const v = Vs(x, y), w = toWorld(v[0], v[1]); p.tx = w[0]; p.ty = w[1]; p.tz = z * .15; return; }
     p.tx = x; p.ty = y; p.tz = z;
   }
   const placeL = (el, x, y) => { el.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) translate(-100%,-50%)"; };
@@ -575,6 +620,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
       const t0 = 1400 + Q.length * 26 + 400;
       after(t0, () => { $("caret").style.display = "none"; glowT = 1.4; think("Comprendre la question · imagerie, retard, T4"); });
       const els = [];
+      after(t0 + 860, () => { if (VERT || H < 500) { capHide = true; $("cap").classList.add("out"); chatOrb(); } });
       after(t0 + 900, () => { think("Chercher par le sens · e-mails et réunions"); els.push(snip(SNIPS[0])); after(500, () => els.push(snip(SNIPS[1]))); });
       after(t0 + 2300, () => { think("Suivre les liens · fournisseur → commande → CAPA"); els.push(snip(SNIPS[2])); });
       after(t0 + 3500, () => { think("Vérifier les chiffres · requête SQL sur l’ERP"); els.push(snip(SNIPS[3])); });
@@ -599,7 +645,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
   const TOTAL = 62500;
 
   // Q&A : l'orbe se place entre le titre et la carte (taille finale), quelle que soit la fenêtre
-  let chatOn = false, cardFinalH = 0, cardFinalW = 0;
+  let chatOn = false, capHide = false, cardFinalH = 0, cardFinalW = 0;
   function measureCard() {
     const card = $("card"), cl = card.cloneNode(true);
     cl.removeAttribute("id"); cl.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
@@ -615,12 +661,15 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
   function chatOrb() {
     if (!chatOn) return;
     if (!cardFinalH || cardFinalW !== W) measureCard();
-    const capB = $("cap").getBoundingClientRect().bottom + 12;
+    const capB = capHide ? 14 : $("cap").getBoundingClientRect().bottom + 12;
     const cardTop = H - Math.min(110, Math.max(60, H * .1)) - cardFinalH - 12;
     const avail = Math.max(60, cardTop - capB);
     const r = Math.max(28, Math.min(86 * S, avail / 2 - 10));
     const cyScreen = capB + avail / 2;
-    moveSphere(r / S, (cyScreen - H * cyT) / S);
+    // vise le point écran exact (la perspective de la caméra décale l'orbe loin du centre)
+    let y = (cyScreen - H * cyT) / S;
+    for (let k = 0; k < 6; k++) y += (cyScreen - (proj(0, y, 0)[1] - H * (cyF - cyT))) / S;
+    moveSphere(r / S, y);
   }
   addEventListener("resize", () => { cardFinalH = 0; chatOrb(); });
 
@@ -639,7 +688,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
   }
   function start() {
     document.getAnimations().forEach(a => { if (a.playState === "paused") a.play(); });
-    chatOn = false; events = []; T = 0; ended = false; phT = -1; cubeOn = graphOn = hotOn = 0; glowT = 0;
+    chatOn = false; capHide = false; events = []; T = 0; ended = false; phT = -1; cubeOn = graphOn = hotOn = 0; glowT = 0;
     $("end").classList.remove("on"); $("end").hidden = true;
     clearSnips(); $("think").classList.remove("on"); $("think").textContent = "";
     show(ETLL, false); etlOn = 0; etlCubeOn = 0; etlCubeA = 0; etlCap = etlCapT = 0; prismOn = 0; prismA = 0;
@@ -737,12 +786,20 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
       place(cubeL, W / 2, Math.max(...V.map(v => v[1])) + 30);
     }
     // ETL: private server cube on the right, and labels
+    if (VERT && (etlOn || mode === "etl" || SRC.some(c => c.show >= 0))) etlLay();
     etlCap += (etlCapT - etlCap) * Math.min(1, .03 * k);
     etlCubeA += (etlCubeOn - etlCubeA) * Math.min(1, .04 * k);
     if (etlCubeA > .02) {
       const sp = clock * .00035, cs = Math.cos(sp), sn = Math.sin(sp);
-      const V = CV.map(v => { const x = v[0] * .72, z = v[2] * .72; return proj(CXS + x * cs - z * sn, v[1] * .72, x * sn + z * cs); });
-      const c = proj(CXS, 0, 0), rg = 170 * S, g = ctx.createRadialGradient(c[0], c[1], 0, c[0], c[1], rg);
+      let V, c, rg;
+      if (VERT) {
+        const m = EL.hs / 90; c = [W / 2, EL.yC]; rg = EL.hs * 2.4;
+        V = CV.map(v => { const x = v[0] * .72, z = v[2] * .72, X = x * cs - z * sn, Y = v[1] * .72, Z = x * sn + z * cs, f = 900 / (900 + Z * m); return [c[0] + X * f * m, c[1] + Y * f * m, f]; });
+      } else {
+        V = CV.map(v => { const x = v[0] * .72, z = v[2] * .72; return proj(CXS + x * cs - z * sn, v[1] * .72, x * sn + z * cs); });
+        c = proj(CXS, 0, 0); rg = 170 * S;
+      }
+      const g = ctx.createRadialGradient(c[0], c[1], 0, c[0], c[1], rg);
       g.addColorStop(0, "rgba(255,120,60," + (etlCubeA * .07) + ")"); g.addColorStop(1, "rgba(255,120,60,0)");
       ctx.fillStyle = g; ctx.fillRect(c[0] - rg, c[1] - rg, rg * 2, rg * 2);
       ctx.globalCompositeOperation = "source-over";
@@ -751,25 +808,30 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
       ctx.globalCompositeOperation = "lighter";
       ctx.strokeStyle = "rgba(255,160,110," + (etlCubeA * .5) + ")"; ctx.lineWidth = 1;
       ctx.beginPath(); CE.forEach(([a2, b2]) => { ctx.moveTo(V[a2][0], V[a2][1]); ctx.lineTo(V[b2][0], V[b2][1]); }); ctx.stroke();
-      place(serverL, c[0], Math.max(...V.map(v => v[1])) + 44);
+      place(serverL, c[0], Math.max(...V.map(v => v[1])) + (VERT ? 38 : 44));
     }
     prismA += (prismOn - prismA) * Math.min(1, .04 * k);
     if (prismA > .02) {
-      const top = proj(PX, -175, 0), bot = proj(PX, 175, 0), wpx = 46 * S;
+      const top = VERT ? Vs(PX, -175) : proj(PX, -175, 0), bot = VERT ? Vs(PX, 175) : proj(PX, 175, 0), wpx = VERT ? Math.max(16, 46 * S) : 46 * S;
       // halo doux : s'estompe sur les côtés ET aux extrémités (pas de bords nets)
-      const a0 = prismA * (.17 + Math.sin(clock * .003) * .03), cxp = (top[0] + bot[0]) / 2, cyp = (top[1] + bot[1]) / 2, hh = (bot[1] - top[1]) * .62;
-      ctx.save(); ctx.translate(cxp, cyp); ctx.scale(wpx * 1.15, hh);
+      const a0 = prismA * (.17 + Math.sin(clock * .003) * .03), cxp = (top[0] + bot[0]) / 2, cyp = (top[1] + bot[1]) / 2, hh = Math.hypot(bot[0] - top[0], bot[1] - top[1]) * .62;
+      ctx.save(); ctx.translate(cxp, cyp); if (VERT) ctx.scale(hh, wpx * 1.15); else ctx.scale(wpx * 1.15, hh);
       const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
       g.addColorStop(0, "rgba(255,140,80," + a0 + ")"); g.addColorStop(.3, "rgba(255,135,75," + (a0 * .75) + ")"); g.addColorStop(.65, "rgba(255,125,65," + (a0 * .25) + ")"); g.addColorStop(1, "rgba(255,120,60,0)");
       ctx.fillStyle = g; ctx.fillRect(-1, -1, 2, 2); ctx.restore();
-      const lg = ctx.createLinearGradient(0, top[1], 0, bot[1]);
+      const lg = ctx.createLinearGradient(top[0], top[1], bot[0], bot[1]);
       lg.addColorStop(0, "rgba(255,190,150,0)"); lg.addColorStop(.5, "rgba(255,190,150," + (prismA * .9) + ")"); lg.addColorStop(1, "rgba(255,190,150,0)");
       ctx.strokeStyle = lg; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(top[0], top[1]); ctx.lineTo(bot[0], bot[1]); ctx.stroke();
-      place(prismL, top[0], bot[1] + 26);
+      if (VERT) place(prismL, cxp, cyp + 24); else place(prismL, top[0], bot[1] + 26);
     }
     if (etlOn) {
-      SYS.forEach((s2, i) => { const q = proj(EX0, s2[1], 0); placeL(sysL[i], q[0] - 14, q[1]); });
+      if (VERT) {
+        SYS.forEach((s2, i) => { const q = pillPos(i); place(sysL[i], q[0], q[1]); });
+        place(hdrL[0], W / 2, EL.capB + 18); placeR(hdrL[1], 14, Vs(PX, 0)[1] - 20); placeR(hdrL[2], 14, EL.yC);
+      } else {
+      SYS.forEach((s2, i) => { const q = pillPos(i); placeL(sysL[i], q[0], q[1]); });
       { const q = proj(EX0, -235, 0); placeL(hdrL[0], q[0] + 8, q[1]); } [PX, CXS].forEach((x, i) => { const q = proj(x, -235, 0); place(hdrL[i + 1], q[0], q[1]); });
+      }
     }
     // map edges
     if (graphA > .02) {
@@ -825,12 +887,23 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
       SRC.forEach((c, i) => {
         if (c.show < 0) { c.el.style.opacity = 0; return; }
         if (!c.w) { c.w = c.el.offsetWidth; c.h = c.el.offsetHeight; }
-        const sc0 = Math.max(.75, Math.min(1, S * 1.1)), hw = c.w * sc0 / 2, hh = c.h * sc0 / 2;
-        const x = c.ax * .9 + Math.sin(clock * .0005 + i) * 10, y = c.ay * .85 + 20 + Math.cos(clock * .0004 + i * 2) * 8, f = 900 / (900 + c.az);
-        let sx = Math.min(W - hw - 14, Math.max(hw + 14, cx0 + x * f * S));
-        let sy = Math.min(H - hh - 60, Math.max(capB + hh, cyc + y * f * S));
+        let sc0, sx, sy;
+        if (VERT) {
+          // portrait : une carte par système, empilées en quinconce
+          if (i >= 7) { c.el.style.opacity = 0; return; }
+          const top = capB + 4, slot = (H - 96 - top) / 7;
+          sc0 = Math.min(1, (W - 28) / c.w, slot * .9 / c.h);
+          sx = W / 2 + (i % 2 ? 1 : -1) * Math.min(30, W * .07) + Math.sin(clock * .0005 + i) * 4;
+          sy = top + slot * (i + .5) + Math.cos(clock * .0004 + i * 2) * 3;
+          const hw = c.w * sc0 / 2; sx = Math.min(W - hw - 10, Math.max(hw + 10, sx));
+        } else {
+          sc0 = Math.max(.75, Math.min(1, S * 1.1)); const hw = c.w * sc0 / 2, hh = c.h * sc0 / 2;
+          const x = c.ax * .9 + Math.sin(clock * .0005 + i) * 10, y = c.ay * .85 + 20 + Math.cos(clock * .0004 + i * 2) * 8, f = 900 / (900 + c.az);
+          sx = Math.min(W - hw - 14, Math.max(hw + 14, cx0 + x * f * S));
+          sy = Math.min(H - hh - 60, Math.max(capB + hh, cyc + y * f * S));
+        }
         let op = Math.min(1, (T - c.show) / 900), sc = 1;
-        if (c.go >= 0) { const u = Math.min(1, (T - c.go) / 1200), e = u * u * (3 - 2 * u), g = proj(EX0, SYS[c.si][1], 0); sx += (g[0] - sx) * e; sy += (g[1] - sy) * e; op *= 1 - e; sc = 1 - e * .7; }
+        if (c.go >= 0) { const u = Math.min(1, (T - c.go) / 1200), e = u * u * (3 - 2 * u), g = pillPos(c.si); sx += (g[0] - sx) * e; sy += (g[1] - sy) * e; op *= 1 - e; sc = 1 - e * .7; }
         c.el.style.opacity = op.toFixed(3);
         c.el.style.transform = "translate(" + sx.toFixed(1) + "px," + sy.toFixed(1) + "px) translate(-50%,-50%) scale(" + (sc * sc0).toFixed(3) + ")";
       });
@@ -840,9 +913,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
       // three sentences in three languages, readable first, then they glide onto the same point
       const u = Math.max(0, Math.min(1, (T - phT - 2300) / 1700)), e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
       const t = proj(CL[0][1], CL[0][2], CL[0][3]), k2 = Math.max(.7, Math.min(1, S));
-      [[0, -120], [0, -60], [0, 0]].forEach((o, i) => { const sx = W / 2 + 40 * k2, sy = H * cyF - 150 * k2 + i * 54 * k2; place(phr[i], sx + (t[0] - sx) * e, sy + (t[1] - sy) * e); });
+      const pTop = Math.max($("cap").getBoundingClientRect().bottom + 26, H * cyF - 150 * k2);
+      [[0, -120], [0, -60], [0, 0]].forEach((o, i) => { const sx = W / 2 + 40 * k2, sy = pTop + i * 54 * k2; place(phr[i], sx + (t[0] - sx) * e, sy + (t[1] - sy) * e); });
       phr.forEach(el => { if (u > .75) el.style.opacity = String(Math.max(0, 1 - (u - .75) * 4)); else el.style.opacity = ""; });
-      place(same, t[0], t[1]);
+      { const sw = (same.offsetWidth || 180) / 2 + 10; place(same, Math.max(sw, Math.min(W - sw, t[0])), t[1]); }
       if (u >= 1 && phr[0].classList.contains("on")) { show(phr, false); show([same], true); }
     }
     { const c = proj(0, 0, 0); place(antL, c[0], c[1] + 240 * c[2] * S); }

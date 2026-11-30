@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-en="Mellizo — Your AI twin" data-es="Mellizo — Tu mellizo de IA">Mellizo — Your AI twin</title>
+  <title data-en="Mellizo — AI implementation for Latin American companies" data-es="Mellizo — Implementación de IA para empresas latinoamericanas">Mellizo — AI implementation for Latin American companies</title>
   <meta name="description"
-        data-en="Mellizo builds your team an AI twin: custom AI that learns how you work and runs inside the ERP, WhatsApp and Excel you already use."
-        data-es="Mellizo le da a tu equipo un mellizo de IA: IA a la medida que aprende cómo trabajas y opera dentro del ERP, WhatsApp y Excel que ya usas."
-        content="Mellizo builds your team an AI twin: custom AI that learns how you work and runs inside the ERP, WhatsApp and Excel you already use.">
+        data-en="AI models are already capable. Mellizo connects your company's real data, understands how your business runs and leaves AI working inside it."
+        data-es="Los modelos de IA ya son capaces. Mellizo conecta los datos reales de tu empresa, entiende cómo opera tu negocio y deja la IA funcionando."
+        content="AI models are already capable. Mellizo connects your company's real data, understands how your business runs and leaves AI working inside it.">
   <link rel="canonical" href="https://mellizoai.com/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 22 22%27%3E%3Ccircle cx=%278%27 cy=%2711%27 r=%276.6%27 fill=%27none%27 stroke=%27%23e0521f%27 stroke-width=%271.8%27/%3E%3Ccircle cx=%2714%27 cy=%2711%27 r=%276.6%27 fill=%27%23e0521f%27 fill-opacity=%27.35%27 stroke=%27%23e0521f%27 stroke-width=%271.8%27/%3E%3C/svg%3E">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mellizo">
   <meta property="og:url" content="https://mellizoai.com/">
-  <meta property="og:title" content="Mellizo — Your AI twin">
-  <meta property="og:description" content="Mellizo builds your team an AI twin: custom AI that learns how you work and runs inside the ERP, WhatsApp and Excel you already use.">
+  <meta property="og:title" content="Mellizo — AI implementation for Latin American companies">
+  <meta property="og:description" content="AI models are already capable. Mellizo connects your company's real data, understands how your business runs and leaves AI working inside it.">
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,6 +93,65 @@
     .layer-link { display: flex; align-items: center; gap: 14px; margin: 0; padding: 14px 0 14px 169px; color: var(--muted); }
     .layer-link::before { content: ""; height: 36px; border-left: 1px dashed var(--line-strong); }
     .layer + .cells { border-top: 0; }
+
+    .statement p.label { font-size: 12px; line-height: 1.4; letter-spacing: .08em; color: var(--muted); margin: 0 0 28px; }
+
+    /* ---- Hero: the gap between technology and implementation ---- */
+    .gap { position: relative; width: min(1100px, 100%); display: grid; grid-template-columns: 1fr 260px 1fr; gap: 40px; text-align: left; color: var(--on-brand); }
+    .gap-side { display: flex; flex-direction: column; gap: 10px; }
+    .gap .label { margin: 0 0 12px; color: var(--on-brand-muted); }
+    .gap .label::before { background: var(--on-brand); }
+    .gap h3 { margin: 0; font-weight: 300; font-size: clamp(30px, 3vw, 40px); letter-spacing: -0.03em; line-height: 1.1; }
+    .gap-side p:not(.label) { margin: 0; color: var(--on-brand-muted); font-size: 16px; max-width: 24em; }
+    .bars { margin-top: auto; padding-top: 28px; height: 240px; display: flex; align-items: flex-end; gap: 8px; }
+    .bars i { flex: 1; height: var(--h); background: var(--on-brand); border-radius: 3px; }
+    .bars i:nth-child(1) { opacity: .35; } .bars i:nth-child(2) { opacity: .5; } .bars i:nth-child(3) { opacity: .7; } .bars i:nth-child(4) { opacity: 1; }
+    .bars-close i { animation: close-gap 7s ease-in-out infinite; }
+    @keyframes close-gap {
+      0%, 22% { height: var(--h); opacity: .4; }
+      55%, 85% { height: var(--to); opacity: .95; }
+      100% { height: var(--h); opacity: .4; }
+    }
+    .gap-mid { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; border-inline: 1px dashed rgba(255, 255, 255, .55); padding: 0 22px; }
+    .gap-mid .label { margin: 0; }
+    .gap-chip { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; background: var(--tile-ink); color: #f3f0ea; border-radius: 10px; font-size: 18px; }
+    .gap-chip svg { color: var(--accent); }
+    .gap-mid p:not(.label) { margin: 0; font-size: 15px; color: var(--on-brand); }
+
+    /* ---- How we work: brain + body ---- */
+    .anatomy { position: relative; display: grid; grid-template-columns: 340px 150px 1fr; border: 1px solid var(--line); background: var(--surface); margin-bottom: 56px; }
+    .ana-brain { border-radius: 0; padding: 32px 30px 30px; display: flex; flex-direction: column; gap: 18px; min-height: 440px; }
+    .ana-brain .label { margin: 0; color: var(--on-brand-muted); }
+    .ana-brain .label::before { background: var(--on-brand); }
+    .ana-graph { width: 100%; max-width: 230px; align-self: center; overflow: visible; margin-block: auto; }
+    .ana-edges path { fill: none; stroke: var(--on-brand); stroke-opacity: .35; stroke-width: 1; }
+    .ana-nodes circle { fill: var(--on-brand); fill-opacity: .8; }
+    .ana-core { fill: var(--on-brand); }
+    .ana-halo { fill: var(--on-brand); fill-opacity: 0; transform-box: fill-box; transform-origin: center; }
+    .anatomy.fire .ana-halo { animation: ana-fire .9s ease-out; }
+    .anatomy.fire .ana-edges path { stroke-opacity: .7; transition: stroke-opacity .2s; }
+    @keyframes ana-fire { from { fill-opacity: .5; transform: scale(.6); } to { fill-opacity: 0; transform: scale(2.4); } }
+    .ana-copy h3 { margin: 0 0 8px; font-weight: 400; font-size: 28px; letter-spacing: -0.03em; }
+    .ana-copy p { margin: 0; font-size: 15px; }
+    .ana-brain .ana-copy p { color: var(--on-brand-muted); }
+    .ana-body { padding: 32px 30px 30px; display: flex; flex-direction: column; gap: 22px; }
+    .ana-body .label { margin: 0; }
+    .ana-body .ana-copy { margin-top: auto; }
+    .ana-body .ana-copy p { color: var(--muted); max-width: 34em; }
+    .limbs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .limb { display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; align-items: center; padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px; font-size: 15px; transition: border-color .3s, background .3s; }
+    .limb-st { font-size: 10px; color: var(--ok); opacity: 0; transition: opacity .3s; }
+    .limb.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
+    .limb.on .limb-st { opacity: 1; }
+    .ana-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+    .ana-svg .nerve { fill: none; stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 3 4; transition: stroke .3s; }
+    .ana-svg .nerve.hot { stroke: var(--accent); stroke-dasharray: none; stroke-width: 1.5; }
+    .ana-svg .pk { fill: var(--accent); }
+    .ana-svg .pk.in { fill: var(--faint); }
+    @media (prefers-reduced-motion: reduce) {
+      .bars-close i { animation: none; opacity: .4 !important; }
+      .anatomy.fire .ana-halo { animation: none; }
+    }
 
     /* ---- Company brain demo ---- */
     .brain { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); overflow: hidden; box-shadow: 0 40px 80px -46px rgba(40, 12, 0, .35); }
@@ -182,6 +241,14 @@
       .layer .cells > * { border-right: 0; border-bottom: 1px solid var(--line); }
       .layer .cells > :last-child { border-bottom: 0; }
       .layer-link { padding-left: 30px; }
+      .gap { grid-template-columns: 1fr; gap: 28px; }
+      .gap-mid { border-inline: 0; border-block: 1px dashed rgba(255, 255, 255, .55); padding: 24px 0; }
+      .bars { height: 140px; }
+      .anatomy { grid-template-columns: 1fr; }
+      .ana-brain { min-height: 0; }
+      .ana-graph { max-width: 180px; }
+      .ana-nerves { height: 40px; position: relative; }
+      .ana-nerves::before { content: ""; position: absolute; left: 50%; top: 6px; bottom: 6px; border-left: 1px dashed var(--line-strong); }
       .brain-flow { grid-template-columns: 1fr; grid-auto-rows: auto; padding: 22px 20px; }
       .pipe { height: 36px; }
       .pipe::before { left: 50%; right: auto; top: 6px; bottom: 6px; border-top: 0; border-left: 1px dashed var(--line-strong); }
@@ -209,8 +276,8 @@
 
 <div class="announce mono">
   <span class="dot" aria-hidden="true"></span>
-  <span data-l="en">LatAm's mid-market at the forefront of AI · Healthcare · Manufacturing · Logistics</span>
-  <span data-l="es">La empresa mediana a la vanguardia de la IA · Salud · Manufactura · Logística</span>
+  <span data-l="en">Closing the gap between AI and operations · Healthcare · Manufacturing · Logistics</span>
+  <span data-l="es">Cerramos el gap entre la IA y la operación · Salud · Manufactura · Logística</span>
 </div>
 
 <header class="site">
@@ -220,11 +287,11 @@
       Mellizo
     </a>
     <nav class="nav-links">
+      <a href="#idea"><span data-l="en">Why Mellizo</span><span data-l="es">Por qué Mellizo</span></a>
+      <a href="#how"><span data-l="en">Implementation</span><span data-l="es">Implementación</span></a>
       <a href="#brain"><span data-l="en">Company brain</span><span data-l="es">Cerebro</span></a>
       <a href="industries.html"><span data-l="en">Industries</span><span data-l="es">Industrias</span></a>
       <a href="platform.html"><span data-l="en">Platform</span><span data-l="es">Plataforma</span></a>
-      <a href="#how"><span data-l="en">How we work</span><span data-l="es">Cómo trabajamos</span></a>
-      <a href="#mission"><span data-l="en">Mission</span><span data-l="es">Misión</span></a>
     </nav>
     <div class="nav-right">
       <div class="lang" role="group" aria-label="Language / Idioma">
@@ -246,20 +313,20 @@
     <div class="gridbg" aria-hidden="true"></div>
     <div class="wrap hero-top">
       <h1 class="display">
-        <span data-l="en">Meet your AI twin.</span>
-        <span data-l="es">Conoce a tu mellizo de IA.</span>
+        <span data-l="en">We close the gap between AI and your operation.</span>
+        <span data-l="es">Cerramos el gap entre la IA y tu operación.</span>
       </h1>
       <div class="hero-side">
         <p class="lead">
-          <span data-l="en">Mellizo learns how your team works and takes the repetitive part off their plate, right inside your ERP, WhatsApp and Excel. Custom-built for LatAm's mid-market. Yours to own.</span>
-          <span data-l="es">Mellizo aprende cómo trabaja tu equipo y se encarga de la parte repetitiva, dentro de tu ERP, WhatsApp y Excel. Hecho a la medida para la empresa mediana latinoamericana. Tuyo.</span>
+          <span data-l="en">The models are already capable. What's missing is connecting them to your company's real data, understanding how your business runs and leaving something that works. That's what we do, inside your ERP, WhatsApp and Excel.</span>
+          <span data-l="es">Los modelos ya son capaces. Lo que falta es conectarlos a los datos reales de tu empresa, entender cómo opera tu negocio y dejar algo funcionando. Eso hacemos, dentro de tu ERP, WhatsApp y Excel.</span>
         </p>
         <div class="cta-row">
           <a class="btn" href="https://cal.com/tomas-ploquin-ebghp6/30min" data-book>
             <span data-l="en">Talk to us</span><span data-l="es">Hablemos</span>
             <span class="ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>
           </a>
-          <a class="btn btn-ghost" href="industries.html"><span data-l="en">Industries</span><span data-l="es">Industrias</span></a>
+          <a class="btn btn-ghost" href="#how"><span data-l="en">How we implement</span><span data-l="es">Cómo implementamos</span></a>
         </div>
       </div>
     </div>
@@ -267,49 +334,26 @@
     <div class="wrap">
       <div class="stage hero-stage">
         <svg class="contours" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true" data-contours="600,690"></svg>
-        <div class="stage-inner">
-          <div class="bubble" aria-hidden="true">
-            <span class="mono">WhatsApp · <span data-l="en">Customer</span><span data-l="es">Cliente</span></span>
-            <span data-l="en">Hi! Can you confirm 40 boxes of SKU-118 for Thursday, same address as last time?</span>
-            <span data-l="es">¡Hola! ¿Me confirmas 40 cajas del SKU-118 para el jueves, misma dirección que la vez pasada?</span>
-            <small>09:41 ✓✓</small>
+        <div class="gap" role="img" aria-label="AI models have advanced far; implementation at Latin American companies has fallen behind. Mellizo closes the gap.">
+          <div class="gap-side">
+            <p class="label mono"><span data-l="en">01 · The technology</span><span data-l="es">01 · La tecnología</span></p>
+            <h3><span data-l="en">AI models</span><span data-l="es">Modelos de IA</span></h3>
+            <p><span data-l="en">They've advanced enormously. Capability is no longer the bottleneck.</span><span data-l="es">Han avanzado muchísimo. La capacidad ya no es el cuello de botella.</span></p>
+            <div class="bars" aria-hidden="true"><i style="--h:30%"></i><i style="--h:48%"></i><i style="--h:70%"></i><i style="--h:100%"></i></div>
           </div>
-
-          <div class="window" role="img" aria-label="Example: your Mellizo turns a WhatsApp order into an ERP entry">
-            <div class="win-bar"><i></i><i></i><i></i><span class="mono"><span data-l="en">Mellizo · Your AI twin, at work</span><span data-l="es">Mellizo · Tu mellizo de IA, trabajando</span></span></div>
-            <div class="win-body" aria-hidden="true">
-              <div class="win-side">
-                <div class="on"><span data-l="en">Operations</span><span data-l="es">Operación</span></div>
-                <div><span data-l="en">Finance</span><span data-l="es">Finanzas</span></div>
-                <div><span data-l="en">Sales</span><span data-l="es">Ventas</span></div>
-                <div><span data-l="en">People</span><span data-l="es">Personas</span></div>
-              </div>
-              <div class="win-main">
-                <div class="win-title">
-                  <b><span data-l="en">Operations · Workflows</span><span data-l="es">Operación · Flujos</span></b>
-                  <span class="mono"><span data-l="en">Live</span><span data-l="es">En vivo</span></span>
-                </div>
-                <div class="proc">
-                  <div class="proc-head"><span><span data-l="en">Order intake</span><span data-l="es">Toma de pedidos</span></span><span class="badge b-auto"><span data-l="en">Automated</span><span data-l="es">Automatizado</span></span></div>
-                  <div class="flow"><span>WhatsApp</span><em>→</em><span>Excel</span><em>→</em><span>ERP</span></div>
-                </div>
-                <div class="proc">
-                  <div class="proc-head"><span><span data-l="en">Supplier invoices</span><span data-l="es">Facturas de proveedores</span></span><span class="badge b-pilot"><span data-l="en">Pilot · day 3</span><span data-l="es">Piloto · día 3</span></span></div>
-                  <div class="flow"><span><span data-l="en">Email</span><span data-l="es">Correo</span></span><em>→</em><span>PDF</span><em>→</em><span><span data-l="en">Approval</span><span data-l="es">Aprobación</span></span></div>
-                </div>
-                <div class="proc">
-                  <div class="proc-head"><span><span data-l="en">Collections follow-up</span><span data-l="es">Seguimiento de cobranza</span></span><span class="badge b-map"><span data-l="en">Mapped</span><span data-l="es">Mapeado</span></span></div>
-                  <div class="flow"><span>Excel</span><em>→</em><span>WhatsApp</span><em>→</em><span><span data-l="en">Bank</span><span data-l="es">Banco</span></span></div>
-                </div>
-              </div>
-            </div>
+          <div class="gap-mid">
+            <p class="label mono"><span data-l="en">The gap</span><span data-l="es">El gap</span></p>
+            <span class="gap-chip">
+              <svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><circle cx="8" cy="11" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="11" r="6.6" fill="currentColor" fill-opacity=".35" stroke="currentColor" stroke-width="1.6"/></svg>
+              Mellizo
+            </span>
+            <p><span data-l="en">Connects the data, understands the business and leaves it working.</span><span data-l="es">Conecta los datos, entiende el negocio y lo deja funcionando.</span></p>
           </div>
-
-          <div class="result" aria-hidden="true">
-            <span class="mono"><span data-l="en">Order created in ERP</span><span data-l="es">Pedido creado en ERP</span></span>
-            <div class="row"><span>SKU-118</span><b>40 <span data-l="en">boxes</span><span data-l="es">cajas</span></b></div>
-            <div class="row"><span><span data-l="en">Delivery</span><span data-l="es">Entrega</span></span><b><span data-l="en">Thu</span><span data-l="es">Jue</span></b></div>
-            <div class="row"><span><span data-l="en">Status</span><span data-l="es">Estado</span></span><b class="ok"><span data-l="en">Confirmed</span><span data-l="es">Confirmado</span></b></div>
+          <div class="gap-side">
+            <p class="label mono"><span data-l="en">02 · The implementation</span><span data-l="es">02 · La implementación</span></p>
+            <h3><span data-l="en">Companies in LatAm</span><span data-l="es">Empresas en LatAm</span></h3>
+            <p><span data-l="en">Systems and implementation have fallen behind.</span><span data-l="es">Los sistemas y la implementación se han quedado atrás.</span></p>
+            <div class="bars bars-close" aria-hidden="true"><i style="--h:14%;--to:30%"></i><i style="--h:18%;--to:48%"></i><i style="--h:20%;--to:70%"></i><i style="--h:24%;--to:100%"></i></div>
           </div>
         </div>
       </div>
@@ -318,8 +362,9 @@
 
   <!-- ================= Statement ================= -->
   <div class="wrap statement">
-    <p data-l="en">Your team spends hours copying WhatsApp orders into the ERP and building reports in Excel. <b>Mellizo connects your systems, does that work for them and answers questions about your business in seconds, not days.</b></p>
-    <p data-l="es">Tu equipo pasa horas copiando pedidos de WhatsApp al ERP y armando reportes en Excel. <b>Mellizo conecta tus sistemas, hace ese trabajo por ellos y responde preguntas sobre tu negocio en segundos, no en días.</b></p>
+    <p class="label mono statement-label"><span data-l="en">Why Mellizo exists</span><span data-l="es">Mellizo nace de</span></p>
+    <p data-l="en">In Latin America, model capability isn't the bottleneck. <b>What's missing is someone who connects the company's real data, understands how the business runs and leaves something working.</b></p>
+    <p data-l="es">En Latinoamérica la capacidad de los modelos no es el cuello de botella. <b>Lo que falta es que alguien conecte los datos reales de la empresa, entienda cómo opera el negocio y deje algo funcionando.</b></p>
   </div>
 
   <!-- ================= Why AI stalls ================= -->
@@ -327,33 +372,33 @@
     <div class="idea-grid">
       <div class="idea-copy">
         <div>
-          <p class="label mono"><span data-l="en">Why AI stalls</span><span data-l="es">Por qué la IA se estanca</span></p>
+          <p class="label mono"><span data-l="en">Why Mellizo</span><span data-l="es">Por qué nace Mellizo</span></p>
           <h2 class="title">
-            <span data-l="en">The model isn't the problem. Delivery is.</span>
-            <span data-l="es">El problema no es el modelo. Es la implementación.</span>
+            <span data-l="en">The technology moved ahead. Implementation fell behind.</span>
+            <span data-l="es">La tecnología avanzó. La implementación se quedó atrás.</span>
           </h2>
         </div>
         <div>
-          <p data-l="en">Most AI never makes it past the pilot. It gets <strong>pointed at the wrong work</strong> and <strong>never wired into the systems</strong> people actually use. We close that gap.</p>
-          <p data-l="es">La mayoría de la IA nunca pasa del piloto. Se <strong>apunta al trabajo equivocado</strong> y <strong>nunca se conecta a los sistemas</strong> que la gente realmente usa. Nosotros cerramos esa brecha.</p>
+          <p data-l="en">Models have advanced enormously, but implementation and systems at Mexican and Latin American companies have fallen behind. <strong>Mellizo closes the gap between the technology and its implementation.</strong></p>
+          <p data-l="es">Los modelos han avanzado muchísimo, pero la implementación y los sistemas de las empresas mexicanas y latinoamericanas se han quedado atrás. <strong>Mellizo cierra el gap entre la tecnología y la implementación.</strong></p>
         </div>
       </div>
       <div class="idea-art">
         <div class="cells cells-3" style="width:100%;background:var(--surface)">
           <div class="cell">
-            <p class="label mono"><span data-l="en">Focused</span><span data-l="es">Enfocada</span></p>
-            <h3><span data-l="en">The right work</span><span data-l="es">El trabajo correcto</span></h3>
-            <p><span data-l="en">We map your operation before we build anything.</span><span data-l="es">Mapeamos tu operación antes de construir nada.</span></p>
+            <p class="label mono"><span data-l="en">01 · Connect</span><span data-l="es">01 · Conectar</span></p>
+            <h3><span data-l="en">Your real data</span><span data-l="es">Tus datos reales</span></h3>
+            <p><span data-l="en">ERP, CRM, WhatsApp, email and Excel. No migration, nothing replaced.</span><span data-l="es">ERP, CRM, WhatsApp, correo y Excel. Sin migraciones, sin reemplazar nada.</span></p>
           </div>
           <div class="cell">
-            <p class="label mono"><span data-l="en">Embedded</span><span data-l="es">Integrada</span></p>
-            <h3><span data-l="en">Your systems</span><span data-l="es">Tus sistemas</span></h3>
-            <p><span data-l="en">Built into the tools your team uses. Nothing new to learn.</span><span data-l="es">Dentro de las herramientas que tu equipo ya usa. Nada nuevo que aprender.</span></p>
+            <p class="label mono"><span data-l="en">02 · Understand</span><span data-l="es">02 · Entender</span></p>
+            <h3><span data-l="en">How your business runs</span><span data-l="es">Cómo opera tu negocio</span></h3>
+            <p><span data-l="en">We sit with your team before we build anything.</span><span data-l="es">Nos sentamos con tu equipo antes de construir nada.</span></p>
           </div>
           <div class="cell">
-            <p class="label mono"><span data-l="en">Owned</span><span data-l="es">Propia</span></p>
-            <h3><span data-l="en">Yours</span><span data-l="es">Tuya</span></h3>
-            <p><span data-l="en">Custom code you own, not another subscription.</span><span data-l="es">Código a la medida que es tuyo, no otra suscripción.</span></p>
+            <p class="label mono"><span data-l="en">03 · Deliver</span><span data-l="es">03 · Entregar</span></p>
+            <h3><span data-l="en">Something that works</span><span data-l="es">Algo funcionando</span></h3>
+            <p><span data-l="en">In production and in your team's hands. Not a pilot that dies in a slide deck.</span><span data-l="es">En producción y en manos de tu equipo. No un piloto que muere en una presentación.</span></p>
           </div>
         </div>
       </div>
@@ -507,14 +552,54 @@
       <div>
         <p class="label mono"><span data-l="en">How we work</span><span data-l="es">Cómo trabajamos</span></p>
         <h2 class="title">
-          <span data-l="en">A platform to onboard. A team to implement.</span>
-          <span data-l="es">Una plataforma para empezar. Un equipo para implementar.</span>
+          <span data-l="en">A brain that understands your business. A body that puts it to work.</span>
+          <span data-l="es">Un cerebro que entiende tu negocio. Un cuerpo que lo pone a trabajar.</span>
         </h2>
       </div>
       <p class="lead">
-        <span data-l="en">Every engagement has two layers. First we onboard your company onto the Mellizo brain. Then a small team inside your operation builds your AI twin on top of it, one sprint at a time.</span>
-        <span data-l="es">Cada proyecto tiene dos capas. Primero conectamos tu empresa al cerebro de Mellizo. Después, un equipo pequeño dentro de tu operación construye tu mellizo de IA sobre él, sprint a sprint.</span>
+        <span data-l="en">Every engagement has two layers. First we connect your company to the Mellizo brain. Then a small team inside your operation builds the body: the automations that act inside your systems, one sprint at a time.</span>
+        <span data-l="es">Cada proyecto tiene dos capas. Primero conectamos tu empresa al cerebro de Mellizo. Después, un equipo pequeño dentro de tu operación construye el cuerpo: las automatizaciones que actúan dentro de tus sistemas, sprint a sprint.</span>
       </p>
+    </div>
+
+    <!-- Brain + body: the two layers, animated -->
+    <div class="anatomy" id="anatomy" role="img"
+         aria-label="The brain (platform) takes in data from your systems, decides, and sends signals to the body (implementation), which acts inside WhatsApp, the ERP, email and Excel.">
+      <div class="ana-brain stage">
+        <svg class="contours" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-contours="600,350"></svg>
+        <p class="label mono"><span data-l="en">The brain · Layer 01</span><span data-l="es">El cerebro · Capa 01</span></p>
+        <svg class="ana-graph" viewBox="0 0 200 160" aria-hidden="true">
+          <g class="ana-edges">
+            <path d="M100 80 L40 40"/><path d="M100 80 L160 36"/><path d="M100 80 L36 118"/><path d="M100 80 L162 122"/><path d="M100 80 L100 18"/><path d="M100 80 L100 146"/>
+            <path d="M40 40 L100 18"/><path d="M160 36 L162 122"/><path d="M36 118 L100 146"/><path d="M40 40 L36 118"/>
+          </g>
+          <g class="ana-nodes">
+            <circle cx="40" cy="40" r="4"/><circle cx="160" cy="36" r="4"/><circle cx="36" cy="118" r="4"/><circle cx="162" cy="122" r="4"/><circle cx="100" cy="18" r="3"/><circle cx="100" cy="146" r="3"/>
+          </g>
+          <circle class="ana-halo" cx="100" cy="80" r="16"/>
+          <circle class="ana-core" cx="100" cy="80" r="7"/>
+        </svg>
+        <div class="ana-copy">
+          <h3><span data-l="en">Understands</span><span data-l="es">Entiende</span></h3>
+          <p><span data-l="en">Every system in one source of truth. It knows what happened and decides what to do next.</span><span data-l="es">Todos tus sistemas en una sola fuente de verdad. Sabe qué pasó y decide qué hacer.</span></p>
+        </div>
+      </div>
+
+      <div class="ana-nerves" aria-hidden="true"></div>
+
+      <div class="ana-body">
+        <p class="label mono"><span data-l="en">The body · Layer 02</span><span data-l="es">El cuerpo · Capa 02</span></p>
+        <ol class="limbs">
+          <li class="limb"><span class="sic mono">WA</span><span class="limb-txt"><span data-l="en">WhatsApp order entered in the ERP</span><span data-l="es">Pedido de WhatsApp capturado en el ERP</span></span><span class="limb-st mono"><span data-l="en">Done</span><span data-l="es">Listo</span></span></li>
+          <li class="limb"><span class="sic mono">@</span><span class="limb-txt"><span data-l="en">Supplier invoice checked and sent for approval</span><span data-l="es">Factura de proveedor validada y enviada a aprobación</span></span><span class="limb-st mono"><span data-l="en">Done</span><span data-l="es">Listo</span></span></li>
+          <li class="limb"><span class="sic mono">XL</span><span class="limb-txt"><span data-l="en">Collections reminder sent to the customer</span><span data-l="es">Recordatorio de cobranza enviado al cliente</span></span><span class="limb-st mono"><span data-l="en">Done</span><span data-l="es">Listo</span></span></li>
+          <li class="limb"><span class="sic mono">OR</span><span class="limb-txt"><span data-l="en">Daily sales report ready at 8:00</span><span data-l="es">Reporte de ventas del día listo a las 8:00</span></span><span class="limb-st mono"><span data-l="en">Done</span><span data-l="es">Listo</span></span></li>
+        </ol>
+        <div class="ana-copy">
+          <h3><span data-l="en">Acts</span><span data-l="es">Actúa</span></h3>
+          <p><span data-l="en">Automations built by our team, inside the systems your people already use.</span><span data-l="es">Automatizaciones que construye nuestro equipo, dentro de los sistemas que tu gente ya usa.</span></p>
+        </div>
+      </div>
     </div>
 
     <!-- Layer 1: the platform -->
@@ -593,8 +678,8 @@
       <div class="wrap closing-inner">
         <p class="label mono"><span data-l="en">Our mission</span><span data-l="es">Nuestra misión</span></p>
         <h2 class="title">
-          <span data-l="en">Make LatAm competitive, one operation at a time.</span>
-          <span data-l="es">Hacer a Latinoamérica más competitiva, una operación a la vez.</span>
+          <span data-l="en">Close the gap between AI and Latin American companies.</span>
+          <span data-l="es">Cerrar el gap entre la IA y las empresas de Latinoamérica.</span>
         </h2>
         <a class="btn btn-light" href="https://cal.com/tomas-ploquin-ebghp6/30min" data-book>
           <span data-l="en">Book a call</span><span data-l="es">Agenda una llamada</span>
@@ -613,7 +698,7 @@
           <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="8" cy="11" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="14" cy="11" r="6.6" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="1.4"/></svg>
           <span style="color:var(--ink)">Mellizo</span>
         </a>
-        <p><span data-l="en">Your AI twin, built for LatAm's mid-market.</span><span data-l="es">Tu mellizo de IA, hecho para la empresa mediana latinoamericana.</span></p>
+        <p><span data-l="en">AI implementation for Latin America's mid-market.</span><span data-l="es">Implementación de IA para la empresa mediana latinoamericana.</span></p>
       </div>
       <div>
         <h4 class="mono"><span data-l="en">Industries</span><span data-l="es">Industrias</span></h4>
@@ -642,5 +727,6 @@
 
 <script src="site.js?v=7"></script>
 <script src="brain.js?v=1"></script>
+<script src="anatomy.js?v=1"></script>
 </body>
 </html>

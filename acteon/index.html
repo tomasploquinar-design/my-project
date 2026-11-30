@@ -570,7 +570,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
     [24000, () => { show(ETLL, false); etlOn = 0; etlCubeOn = 0; prismOn = 0; caption("04 · Cartographie", "Dans votre serveur, tout est relié" + N + ": la carte vivante de l’entreprise.", "Qui fait quoi, avec qui, et dans quel ordre."); cubeOn = 0; show([cubeL], false); setGraph(); graphOn = 1; after(1600, () => show(nodeL, true)); $("ilog").classList.remove("on"); after(4200, () => { hotOn = 1; }); }],
     [31500, () => { caption("05 · Vecteurs de sens", "Chaque information est rangée par son sens.", "Une même idée, dans n’importe quelle langue, au même endroit."); show(nodeL, false); graphOn = 0; hotOn = 0; setVectors(); after(2200, () => show(clL, true)); after(3200, () => { phT = T; phr.forEach((e, i) => after(i * 450, () => show([e], true))); }); }],
     [41500, () => { caption("06 · Antonin", "Tout converge en un seul esprit.", "La mémoire complète d’Actéon, prête à servir."); show(clL, false); show(phr, false); phr.forEach(el => el.style.opacity = ""); show([same], false); phT = -1; setSphere(170, 0); after(1900, () => { glowT = 1; }); after(2600, () => show([antL], true)); }],
-    [48000, () => { caption("Avec Antonin", "Posez-lui n’importe quelle question.", ""); show([antL], false); moveSphere(86, -175); after(900, () => $("card").classList.add("on"));
+    [48000, () => { caption("Avec Antonin", "Posez-lui n’importe quelle question.", ""); show([antL], false); chatOn = true; chatOrb(); after(60, chatOrb); after(900, () => $("card").classList.add("on"));
       for (let i = 1; i <= Q.length; i++) after(1400 + i * 26, () => { $("q").textContent = Q.slice(0, i); });
       const t0 = 1400 + Q.length * 26 + 400;
       after(t0, () => { $("caret").style.display = "none"; glowT = 1.4; think("Comprendre la question · imagerie, retard, T4"); });
@@ -598,8 +598,34 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
   ];
   const TOTAL = 62500;
 
+  // Q&A : l'orbe se place entre le titre et la carte (taille finale), quelle que soit la fenêtre
+  let chatOn = false, cardFinalH = 0, cardFinalW = 0;
+  function measureCard() {
+    const card = $("card"), cl = card.cloneNode(true);
+    cl.removeAttribute("id"); cl.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
+    cl.classList.add("on"); cl.style.visibility = "hidden"; cl.style.transition = "none"; cl.setAttribute("aria-hidden", "true");
+    cl.querySelector(".cq span:not(.mono)").textContent = Q;
+    const ca = cl.querySelector(".ca"); ca.textContent = "";
+    ANS.split(/(\[\d\])/).forEach(part => { const m = part.match(/^\[(\d)\]$/); if (m) { const sp = document.createElement("sup"); sp.textContent = m[1]; ca.appendChild(sp); } else ca.appendChild(document.createTextNode(part)); });
+    const ch = cl.querySelector(".chips"); ch.textContent = "";
+    CHIPS.forEach((c, i) => { const s3 = document.createElement("span"); const b = document.createElement("b"); b.textContent = i + 1; s3.appendChild(b); s3.appendChild(document.createTextNode(c)); ch.appendChild(s3); });
+    card.parentNode.appendChild(cl);
+    cardFinalH = cl.offsetHeight; cardFinalW = W; cl.remove();
+  }
+  function chatOrb() {
+    if (!chatOn) return;
+    if (!cardFinalH || cardFinalW !== W) measureCard();
+    const capB = $("cap").getBoundingClientRect().bottom + 12;
+    const cardTop = H - Math.min(110, Math.max(60, H * .1)) - cardFinalH - 12;
+    const avail = Math.max(60, cardTop - capB);
+    const r = Math.max(28, Math.min(86 * S, avail / 2 - 10));
+    const cyScreen = capB + avail / 2;
+    moveSphere(r / S, (cyScreen - H * cyT) / S);
+  }
+  addEventListener("resize", () => { cardFinalH = 0; chatOrb(); });
+
   function finish() {
-    ended = true; playing = false;
+    chatOn = false; ended = true; playing = false;
     $("prog").style.width = "100%";
     clearSnips(); show(ETLL, false); etlOn = 0; etlCubeOn = 0;
     $("card").classList.remove("on"); $("cap").classList.add("out");
@@ -613,7 +639,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
   }
   function start() {
     document.getAnimations().forEach(a => { if (a.playState === "paused") a.play(); });
-    events = []; T = 0; ended = false; phT = -1; cubeOn = graphOn = hotOn = 0; glowT = 0;
+    chatOn = false; events = []; T = 0; ended = false; phT = -1; cubeOn = graphOn = hotOn = 0; glowT = 0;
     $("end").classList.remove("on"); $("end").hidden = true;
     clearSnips(); $("think").classList.remove("on"); $("think").textContent = "";
     show(ETLL, false); etlOn = 0; etlCubeOn = 0; etlCubeA = 0; etlCap = etlCapT = 0; prismOn = 0; prismA = 0;
@@ -730,9 +756,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
     prismA += (prismOn - prismA) * Math.min(1, .04 * k);
     if (prismA > .02) {
       const top = proj(PX, -175, 0), bot = proj(PX, 175, 0), wpx = 46 * S;
-      const g = ctx.createLinearGradient(top[0] - wpx, 0, top[0] + wpx, 0);
-      g.addColorStop(0, "rgba(255,120,60,0)"); g.addColorStop(.5, "rgba(255,140,80," + (prismA * (.16 + Math.sin(clock * .003) * .03)) + ")"); g.addColorStop(1, "rgba(255,120,60,0)");
-      ctx.fillStyle = g; ctx.fillRect(top[0] - wpx, top[1], wpx * 2, bot[1] - top[1]);
+      // halo doux : s'estompe sur les côtés ET aux extrémités (pas de bords nets)
+      const a0 = prismA * (.17 + Math.sin(clock * .003) * .03), cxp = (top[0] + bot[0]) / 2, cyp = (top[1] + bot[1]) / 2, hh = (bot[1] - top[1]) * .62;
+      ctx.save(); ctx.translate(cxp, cyp); ctx.scale(wpx * 1.15, hh);
+      const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+      g.addColorStop(0, "rgba(255,140,80," + a0 + ")"); g.addColorStop(.3, "rgba(255,135,75," + (a0 * .75) + ")"); g.addColorStop(.65, "rgba(255,125,65," + (a0 * .25) + ")"); g.addColorStop(1, "rgba(255,120,60,0)");
+      ctx.fillStyle = g; ctx.fillRect(-1, -1, 2, 2); ctx.restore();
       const lg = ctx.createLinearGradient(0, top[1], 0, bot[1]);
       lg.addColorStop(0, "rgba(255,190,150,0)"); lg.addColorStop(.5, "rgba(255,190,150," + (prismA * .9) + ")"); lg.addColorStop(1, "rgba(255,190,150,0)");
       ctx.strokeStyle = lg; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(top[0], top[1]); ctx.lineTo(bot[0], bot[1]); ctx.stroke();

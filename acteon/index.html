@@ -195,6 +195,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
     <div class="meta mono" id="meta">Antonin · 4 sources croisées · 3 mémoires · réponse en 6 s</div>
   </div>
   <div class="ctrls">
+    <button type="button" class="ctrl glass" id="rew" aria-label="Revenir en arrière" title="Revenir en arrière"><svg width="16" height="14" viewBox="0 0 26 24" fill="currentColor" aria-hidden="true"><rect x="2.5" y="5" width="2.5" height="14" rx="1"/><path d="M23 5l-9 7 9 7z"/><path d="M14 5l-9 7 9 7z"/></svg></button>
     <button type="button" class="ctrl glass" id="pause" aria-label="Pause" title="Pause"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
     <button type="button" class="ctrl glass" id="skip" aria-label="Passer à la fin" title="Passer à la fin"><svg width="16" height="14" viewBox="0 0 26 24" fill="currentColor" aria-hidden="true"><path d="M3 5l9 7-9 7z"/><path d="M12 5l9 7-9 7z"/><rect x="21" y="5" width="2.5" height="14" rx="1"/></svg></button>
   </div>
@@ -628,6 +629,27 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
     $("film").hidden = false; filmOn = true; playing = true;
     $("pause").innerHTML = I_PAUSE; $("pause").setAttribute("aria-label", "Pause"); $("pause").title = "Pause";
   }
+  // Retour : début de la scène en cours, ou scène précédente si on vient d'y entrer
+  function seek(target) {
+    const wasPlaying = playing || ended;
+    start();
+    for (let guard = 0; guard < 4000; guard++) {
+      let nx = null;
+      for (const e of events) if (!e.done && e.t < target && (!nx || e.t < nx.t)) nx = e;
+      if (!nx) break;
+      nx.done = true; T = nx.t; nx.fn();
+      sphereY = sphereYT; sphereR = sphereRT; cyF = cyT; pitch = pitchT;
+    }
+    T = target;
+    if (!wasPlaying) setPlaying(false);
+  }
+  function rewind() {
+    const starts = SCENES.map(([t]) => t);
+    const now = ended ? TOTAL : T;
+    let i = 0; starts.forEach((t, k) => { if (t <= now) i = k; });
+    if (now - starts[i] < 2000 && i > 0) i--;
+    seek(starts[i]);
+  }
   function setPlaying(on) {
     if (ended) return;
     playing = on;
@@ -841,6 +863,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
     $("pause").focus({ preventScroll: true });
   });
   $("pause").addEventListener("click", () => setPlaying(!playing));
+  $("rew").addEventListener("click", rewind);
   $("skip").addEventListener("click", () => { setPlaying(false); finish(); });
   $("replay").addEventListener("click", () => { start(); $("pause").focus({ preventScroll: true }); });
   document.addEventListener("visibilitychange", () => { if (document.hidden && filmOn && playing) setPlaying(false); });

@@ -34,17 +34,20 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
 .brands .x{color:var(--cream-3);font-weight:200;font-size:24px}
 .brands img{height:28px;width:auto;display:block}
 .title h1{margin:0;font-weight:200;letter-spacing:-.05em;line-height:.98;font-size:clamp(44px,7.4vw,108px);max-width:11.5em;text-wrap:balance}
-.play{--s:88px;position:relative;isolation:isolate;display:grid;place-items:center;width:var(--s);height:var(--s);padding:0;cursor:pointer;color:#fff;border:0;border-radius:50%;
+.glass{position:relative;isolation:isolate;color:#fff;border:0;
   background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,0) 45%,rgba(255,255,255,.04));
   -webkit-backdrop-filter:blur(2px) saturate(1.8) brightness(1.06);backdrop-filter:blur(2px) saturate(1.8) brightness(1.06);
   box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.55),inset -1px -1px 0 rgba(255,255,255,.22),inset 0 0 14px rgba(255,255,255,.12),inset 0 -10px 22px rgba(255,255,255,.05),0 10px 30px rgba(0,0,0,.45),0 0 0 .5px rgba(255,255,255,.18);
-  transition:transform .5s cubic-bezier(.2,.9,.3,1.2),box-shadow .4s}
-.play::before{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:-1;
+  transition:transform .5s cubic-bezier(.2,.9,.3,1.2)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
   background:radial-gradient(46% 26% at 34% 14%,rgba(255,255,255,.32),rgba(255,255,255,0) 72%),radial-gradient(50% 30% at 70% 92%,rgba(255,255,255,.14),rgba(255,255,255,0) 70%)}
-.play svg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
-.play:hover{transform:scale(1.06)}
-.play:active{transform:scale(.96)}
-.play:focus-visible{outline:2px solid var(--cream);outline-offset:6px}
+.glass.pill::before{background:radial-gradient(28% 40% at 18% 12%,rgba(255,255,255,.34),rgba(255,255,255,0) 72%),radial-gradient(40% 36% at 82% 96%,rgba(255,255,255,.14),rgba(255,255,255,0) 70%)}
+.glass.tint{background:linear-gradient(160deg,rgba(255,150,95,.62),rgba(255,106,61,.38) 50%,rgba(255,106,61,.55));box-shadow:inset 1.5px 1.5px 0 rgba(255,225,205,.7),inset -1px -1px 0 rgba(255,200,170,.3),inset 0 0 16px rgba(255,190,150,.22),0 10px 30px rgba(0,0,0,.45),0 6px 26px rgba(255,106,61,.18),0 0 0 .5px rgba(255,200,170,.35)}
+.glass svg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.glass:hover{transform:scale(1.05)}
+.glass:active{transform:scale(.96)}
+.glass:focus-visible{outline:2px solid var(--cream);outline-offset:5px}
+.play{display:grid;place-items:center;width:88px;height:88px;padding:0;cursor:pointer;border-radius:50%}
 .title .mono{color:var(--cream-3)}
 
 /* film overlay */
@@ -150,8 +153,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
 #beams line{stroke:rgba(255,106,61,.65);stroke-width:1;transition:stroke-dashoffset .7s ease,opacity .6s ease}
 .meta.on{opacity:1}
 .ctrls{position:absolute;right:18px;bottom:14px;display:flex;gap:6px;pointer-events:auto}
-.ctrl{display:grid;place-items:center;width:44px;height:44px;padding:0;line-height:0;border-radius:999px;border:1px solid rgba(255,246,240,.18);background:rgba(7,6,5,.4);color:var(--cream-2);cursor:pointer}
-.ctrl:hover{color:var(--cream);border-color:rgba(255,246,240,.4)}
+.ctrl{display:grid;place-items:center;width:44px;height:44px;padding:0;line-height:0;border-radius:50%;cursor:pointer}
 .track{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,246,240,.08)}
 #prog{height:100%;width:0;background:var(--ember)}
 .end{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:32px 24px;text-align:center;background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(7,6,5,.35),rgba(7,6,5,.85));opacity:0;transition:opacity 1.2s ease}
@@ -161,8 +163,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
 .gdpr{display:flex;gap:6px 16px;flex-wrap:wrap;justify-content:center;color:var(--cream-2);font-size:14px;font-weight:300;max-width:780px}
 .gdpr span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--ember);margin-right:9px;vertical-align:2px}
 .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.btn{display:inline-flex;align-items:center;gap:14px;min-height:50px;padding:0 24px;border-radius:999px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;color:#fff;background:var(--ember);border:0}
-.btn.ghost{background:rgba(255,246,240,.06);color:var(--cream);border:1px solid rgba(255,246,240,.24);box-shadow:none}
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:0 26px;border-radius:999px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}
 .fine{color:var(--cream-3)}
 @media (max-width:600px){.lb.node{font-size:9px;padding:3px 6px}.lb.phr{font-size:14px}.ctrls{right:10px;bottom:10px}}
 @media (prefers-reduced-motion:reduce){.title,.cap{transition:none}}
@@ -180,7 +181,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
     <img src="acteon-logo-dark.png" alt="Actéon" width="156" height="28">
   </div>
   <h1>Et si Actéon savait tout ce qu’Actéon sait&nbsp;?</h1>
-  <button type="button" class="play" id="start" aria-label="Lancer le film" title="Lancer le film"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="margin-left:4px"><path d="M6 3.5l15 8.5-15 8.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+  <button type="button" class="play glass" id="start" aria-label="Lancer le film" title="Lancer le film"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="margin-left:4px"><path d="M6 3.5l15 8.5-15 8.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
 </main>
 
 <section class="film" id="film" hidden aria-label="Film : comment fonctionne Antonin">
@@ -197,8 +198,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
     <div class="meta mono" id="meta">Antonin · 4 sources croisées · 3 mémoires · réponse en 6 s</div>
   </div>
   <div class="ctrls">
-    <button type="button" class="ctrl" id="pause" aria-label="Pause" title="Pause"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
-    <button type="button" class="ctrl" id="skip" aria-label="Passer à la fin" title="Passer à la fin"><svg width="16" height="14" viewBox="0 0 26 24" fill="currentColor" aria-hidden="true"><path d="M3 5l9 7-9 7z"/><path d="M12 5l9 7-9 7z"/><rect x="21" y="5" width="2.5" height="14" rx="1"/></svg></button>
+    <button type="button" class="ctrl glass" id="pause" aria-label="Pause" title="Pause"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+    <button type="button" class="ctrl glass" id="skip" aria-label="Passer à la fin" title="Passer à la fin"><svg width="16" height="14" viewBox="0 0 26 24" fill="currentColor" aria-hidden="true"><path d="M3 5l9 7-9 7z"/><path d="M12 5l9 7-9 7z"/><rect x="21" y="5" width="2.5" height="14" rx="1"/></svg></button>
   </div>
   <div class="track" aria-hidden="true"><div id="prog"></div></div>
 </section>
@@ -212,8 +213,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
   <h2 id="end-h">Un Actéon qui sait tout ce qu’Actéon sait.</h2>
   <div class="gdpr"><span>Serveur privé hébergé dans l’UE</span><span>Chacun ne voit que ce qu’il a le droit de voir</span><span>Mails RH, médicaux et «&nbsp;privé&nbsp;» exclus</span><span>CSE et AIPD avant le pilote</span></div>
   <div class="acts">
-    <a class="btn" href="https://calendar.app.google/qrS2Bo4DB6YDSV469">Construisons Antonin ensemble ↗</a>
-    <button type="button" class="btn ghost" id="replay">Revoir le film</button>
+    <a class="btn glass pill tint" href="https://calendar.app.google/qrS2Bo4DB6YDSV469">Construisons Antonin ensemble ↗</a>
+    <button type="button" class="btn glass pill" id="replay">Revoir le film</button>
   </div>
   <span class="mono fine">Démo illustrative · données fictives</span>
 </section>
@@ -804,23 +805,39 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
   }
   requestAnimationFrame(frame);
 
-  // Liquid glass : réfraction du fond sur le pourtour (Chromium uniquement)
+  // Liquid glass : réfraction du fond sur le pourtour des boutons (Chromium uniquement)
   (function glass() {
     const ua = navigator.userAgentData;
-    if (!ua || !ua.brands.some(b => /Chromium/.test(b.brand))) return;
-    const btn = $("start"), S = 88, c = document.createElement("canvas"); c.width = c.height = S;
-    const g = c.getContext("2d"), im = g.createImageData(S, S), h = S / 2;
-    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
-      const dx = (x + .5 - h) / h, dy = (y + .5 - h) / h, r = Math.hypot(dx, dy), i = (y * S + x) * 4;
-      let k = 0; if (r > .55 && r <= 1) { const t = (r - .55) / .45; k = t * t; }
-      im.data[i] = 128 - 127 * k * (dx / (r || 1)); im.data[i + 1] = 128 - 127 * k * (dy / (r || 1)); im.data[i + 2] = 128; im.data[i + 3] = 255;
+    if (!ua || !ua.brands.some(b => /Chromium/.test(b.brand)) || !window.ResizeObserver) return;
+    const ns = "http://www.w3.org/2000/svg", defs = document.createElementNS(ns, "svg");
+    defs.setAttribute("width", 0); defs.setAttribute("height", 0); defs.setAttribute("aria-hidden", "true");
+    defs.style.position = "absolute"; document.body.appendChild(defs);
+    const cache = {};
+    function filterFor(w, h) {
+      const key = w + "x" + h; if (cache[key]) return cache[key];
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      const g = c.getContext("2d"), im = g.createImageData(w, h), R = h / 2, band = Math.max(8, R * .45);
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const px = x + .5, py = y + .5, cx = Math.min(Math.max(px, R), w - R);
+        const vx = px - cx, vy = py - R, r = Math.hypot(vx, vy), d = R - r, i = (y * w + x) * 4;
+        let k = 0; if (d >= 0 && d < band) { const t = 1 - d / band; k = t * t; }
+        const nx = r ? vx / r : 0, ny = r ? vy / r : 0;
+        im.data[i] = 128 - 127 * k * nx; im.data[i + 1] = 128 - 127 * k * ny; im.data[i + 2] = 128; im.data[i + 3] = 255;
+      }
+      g.putImageData(im, 0, 0);
+      const id = "lg" + key, f = document.createElementNS(ns, "filter");
+      f.id = id;
+      for (const [k, v] of Object.entries({ x: 0, y: 0, width: w, height: h, filterUnits: "userSpaceOnUse", primitiveUnits: "userSpaceOnUse", "color-interpolation-filters": "sRGB" })) f.setAttribute(k, v);
+      f.innerHTML = `<feImage href="${c.toDataURL()}" x="0" y="0" width="${w}" height="${h}" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="${Math.round(Math.min(34, R * .8))}" xChannelSelector="R" yChannelSelector="G"/>`;
+      defs.appendChild(f);
+      return (cache[key] = id);
     }
-    g.putImageData(im, 0, 0);
-    const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
-    svg.setAttribute("width", 0); svg.setAttribute("height", 0); svg.style.position = "absolute";
-    svg.innerHTML = `<filter id="lglass" x="0" y="0" width="${S}" height="${S}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="${c.toDataURL()}" x="0" y="0" width="${S}" height="${S}" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="34" xChannelSelector="R" yChannelSelector="G"/></filter>`;
-    document.body.appendChild(svg);
-    btn.style.backdropFilter = "url(#lglass) blur(.6px) saturate(1.8) brightness(1.06)";
+    const ro = new ResizeObserver(es => es.forEach(e => {
+      const el = e.target, w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight);
+      if (!w || !h) return;
+      el.style.backdropFilter = `url(#${filterFor(w, h)}) blur(.6px) saturate(1.8) brightness(1.06)`;
+    }));
+    document.querySelectorAll(".glass").forEach(el => ro.observe(el));
   })();
   $("start").addEventListener("click", () => {
     $("title").classList.add("gone");

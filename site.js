@@ -3,7 +3,7 @@
 // Cal.com event to book, as "username/event-slug" (e.g. "mellizo/intro-call").
 // When set, the booking window shows Cal.com, styled in Mellizo's colours.
 // When empty, it falls back to the Google Calendar link below.
-var MELLIZO_CAL_LINK = "tomas-ploquin-ebghp6/30min";
+var MELLIZO_CAL_LINK = "tomas-ploquin-ebghp6/20min";
 
 // Google Calendar appointment schedule (fallback when MELLIZO_CAL_LINK is empty).
 var MELLIZO_GOOGLE_URL = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1hys4-vYH0p6JiP1E88CDM4xvwd8mkeZA96j-dxtdYf2SvU6gEb1Xh38McmitKabGKI6x2yvz_";
@@ -51,7 +51,7 @@ var MELLIZO_GOOGLE_URL = "https://calendar.google.com/calendar/appointments/sche
         <svg class="contours" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true" data-contours="600,690"></svg>
         <span class="logo"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="8" cy="11" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="14" cy="11" r="6.6" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="1.4"/></svg>Mellizo</span>
         <div class="book-intro">
-        <p class="label mono"><span data-l="en">Intro call · 30 min</span><span data-l="es">Llamada inicial · 30 min</span></p>
+        <p class="label mono"><span data-l="en">Intro call · 20 min</span><span data-l="es">Llamada inicial · 20 min</span></p>
         <h2 class="book-title" id="book-title"><span data-l="en">Book a call with Mellizo</span><span data-l="es">Agenda una llamada con Mellizo</span></h2>
         <p class="book-sub"><span data-l="en">Talk directly with the engineers who would build it.</span><span data-l="es">Habla directo con los ingenieros que lo construirían.</span></p>
         <ol class="book-points">
@@ -60,7 +60,7 @@ var MELLIZO_GOOGLE_URL = "https://calendar.google.com/calendar/appointments/sche
         <li><span class="mono">03</span><span data-l="en">What a first sprint looks like</span><span data-l="es">Cómo sería un primer sprint</span></li>
         </ol>
         </div>
-        <p class="book-foot mono"><span data-l="en">30 min · Video call</span><span data-l="es">30 min · Videollamada</span></p>
+        <p class="book-foot mono"><span data-l="en">20 min · Video call</span><span data-l="es">20 min · Videollamada</span></p>
         </aside>
         <div class="book-main">
         <div class="book-bar">

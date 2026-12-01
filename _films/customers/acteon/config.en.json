@@ -2,8 +2,8 @@
   "slug": "acteon",
   "lang": "en",
   "company": "Acteon",
-  "twin": "Antonin",
-  "pageTitle": "Antonin for Acteon · Mellizo",
+  "twin": "Acteo",
+  "pageTitle": "Acteo for Acteon · Mellizo",
   "logo": {
     "file": "acteon-logo-dark.png",
     "alt": "Acteon",
@@ -18,7 +18,7 @@
   },
   "ui": {
     "play": "Play the film",
-    "filmLabel": "Film: how Antonin works",
+    "filmLabel": "Film: how Acteo works",
     "rewind": "Go back",
     "pause": "Pause",
     "resume": "Play",
@@ -110,9 +110,9 @@
   ],
   "etl": {
     "headers": [
-      "1 · Extract",
-      "2 · Transform",
-      "3 · Load"
+      "1 · Connect",
+      "2 · Sort",
+      "3 · Centralize"
     ],
     "prism": "Cleaned · Organised · Secured",
     "server": "Acteon’s private server",
@@ -197,42 +197,42 @@
   "scenes": {
     "intro": {
       "kicker": "Today",
-      "line": "Acteon’s knowledge is everywhere. And nowhere.",
-      "sub": "Outlook, Teams, SharePoint, Excel, Salesforce, the ERP, quality: systems that don’t talk to each other."
+      "line": "Acteon’s knowledge is everywhere. | And nowhere.",
+      "sub": "In emails, Teams meetings, the ERP, Salesforce… systems that don’t talk to each other."
     },
     "extract": {
-      "kicker": "01 · Extract",
-      "line": "We connect to all your systems.",
-      "sub": "Microsoft 365, Salesforce, ERP, quality. Read-only."
+      "kicker": "Step 1 · Connect",
+      "line": "So we go and find it.",
+      "sub": "Microsoft 365, Salesforce, ERP, quality: we connect to every tool, read-only."
     },
     "transform": {
-      "kicker": "02 · Transform",
-      "line": "Your data is cleaned, organised and secured.",
-      "sub": ""
+      "kicker": "Step 2 · Sort",
+      "line": "We clean it.",
+      "sub": "Your data is cleaned, organised and secured."
     },
     "load": {
-      "kicker": "03 · Load",
-      "line": "Then loaded onto a private server that you own.",
-      "sub": ""
+      "kicker": "Step 3 · Centralize",
+      "line": "And bring it all under one roof.",
+      "sub": "A private server, in Europe, owned by Acteon."
     },
     "map": {
-      "kicker": "04 · Company map",
-      "line": "Inside your server, everything is connected: teams, people, projects.",
-      "sub": "Who does what, with whom, on which topic."
+      "kicker": "Step 4 · The company map",
+      "line": "The twin takes shape, link by link.",
+      "sub": "Teams, people, projects: who does what, with whom, on which topic."
     },
     "meaning": {
-      "kicker": "05 · Meaning map",
-      "line": "Every piece of information is filed by its meaning.",
-      "sub": "The same idea, in any language, in the same place."
+      "kicker": "Step 5 · The meaning map",
+      "line": "And every idea finds its place.",
+      "sub": "Filed by meaning, whatever the language: French, English, Spanish."
     },
     "twin": {
-      "kicker": "06 · Antonin",
-      "line": "Everything converges into a single mind.",
-      "sub": "Acteon’s complete memory, ready to serve."
+      "kicker": "Acteo",
+      "line": "This is how Acteo is born: Acteon’s memory.",
+      "sub": "Everything the company knows, in a single mind."
     },
     "ask": {
-      "kicker": "With Antonin",
-      "line": "Ask him anything.",
+      "kicker": "Tomorrow",
+      "line": "Now, ask it a question.",
       "sub": ""
     }
   },
@@ -272,6 +272,6 @@
       "Graph · CAPA-058",
       "ERP · SQL query"
     ],
-    "meta": "Antonin · 4 sources cross-checked · 3 memories · answered in 6 s"
+    "meta": "Acteo · 4 sources cross-checked · 3 memories · answered in 6 s"
   }
 }

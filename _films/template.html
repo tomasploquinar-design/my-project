@@ -524,8 +524,11 @@ dialog.book.is-loaded .book-loading{display:none}
     c.classList.add("out");
     after(450, () => {
       $("kicker").textContent = k;
-      $("line").innerHTML = l.split(" ").map((w, i) => '<span class="w" style="animation-delay:' + (i * 70) + 'ms"></span>').join(" ");
-      $("line").querySelectorAll(".w").forEach((s2, i) => s2.textContent = l.split(" ")[i]);
+      // " | " in a scene line = a deliberate line break between two sentences
+      const ws = l.split(" ");
+      $("line").innerHTML = ws.map((w, i) => w === "|" ? "<br>" : '<span class="w" style="animation-delay:' + (i * 70) + 'ms"></span>').join(" ");
+      const tw = ws.filter(w => w !== "|");
+      $("line").querySelectorAll(".w").forEach((s2, i) => s2.textContent = tw[i]);
       $("sub").textContent = s;
       c.classList.remove("out");
     });
@@ -549,7 +552,7 @@ dialog.book.is-loaded .book-loading{display:none}
     { const eh = e.offsetHeight, top = capHide ? 8 : $("cap").getBoundingClientRect().bottom + 8; y = Math.max(y, top + eh / 2, (sideY[d.side] || 0) + eh / 2 + 6); y = Math.min(y, H - eh / 2 - 8); sideY[d.side] = y + eh / 2; }
     if (VERT) {
       // portrait : les extraits sortent de l'orbe et s'empilent dessous
-      const h = e.offsetHeight, r0 = sphereRT * S, top0 = o[1] + r0 + 16;
+      const h = e.offsetHeight, r0 = sphereRT * S, top0 = o[1] + r0 * (H < 720 ? .35 : 1) + 12;
       if (!snipY) snipY = top0;
       const vx = W / 2 + (d.n % 2 ? -8 : 8), vy = snipY + h / 2; snipY += h + 8;
       e.style.transform = "translate(" + o[0].toFixed(1) + "px," + o[1].toFixed(1) + "px) translate(-50%,-50%) scale(.3)";

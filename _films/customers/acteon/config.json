@@ -3,8 +3,8 @@
   "slug": "acteon",
   "lang": "fr",
   "company": "Acteon",
-  "twin": "Antonin",
-  "pageTitle": "Antonin pour Acteon · Mellizo",
+  "twin": "Acteo",
+  "pageTitle": "Acteo pour Acteon · Mellizo",
   "logo": {
     "file": "acteon-logo-dark.png",
     "alt": "Acteon",
@@ -19,7 +19,7 @@
   },
   "ui": {
     "play": "Lancer le film",
-    "filmLabel": "Film : comment fonctionne Antonin",
+    "filmLabel": "Film : comment fonctionne Acteo",
     "rewind": "Revenir en arrière",
     "pause": "Pause",
     "resume": "Lecture",
@@ -111,9 +111,9 @@
   ],
   "etl": {
     "headers": [
-      "1 · Extraire",
-      "2 · Transformer",
-      "3 · Charger"
+      "1 · Connecter",
+      "2 · Trier",
+      "3 · Centraliser"
     ],
     "prism": "Nettoyées · Organisées · Sécurisées",
     "server": "Serveur privé d’Acteon",
@@ -198,42 +198,42 @@
   "scenes": {
     "intro": {
       "kicker": "Aujourd’hui",
-      "line": "Le savoir d’Acteon est partout. Et nulle part.",
-      "sub": "Outlook, Teams, SharePoint, Excel, Salesforce, l’ERP, la qualité : des systèmes qui ne se parlent pas."
+      "line": "Le savoir d’Acteon est partout. | Et nulle part.",
+      "sub": "Dans les e-mails, les réunions Teams, l’ERP, Salesforce… des systèmes qui ne se parlent pas."
     },
     "extract": {
-      "kicker": "01 · Extraire",
-      "line": "On se connecte à tous vos systèmes.",
-      "sub": "Microsoft 365, Salesforce, ERP, qualité. En lecture seule."
+      "kicker": "Étape 1 · Connecter",
+      "line": "Alors, on va le chercher.",
+      "sub": "Microsoft 365, Salesforce, ERP, qualité : on se connecte à chaque outil, en lecture seule."
     },
     "transform": {
-      "kicker": "02 · Transformer",
-      "line": "Vos données sont nettoyées, organisées et sécurisées.",
-      "sub": ""
+      "kicker": "Étape 2 · Trier",
+      "line": "On le nettoie.",
+      "sub": "Vos données sont nettoyées, organisées et sécurisées."
     },
     "load": {
-      "kicker": "03 · Charger",
-      "line": "Puis chargées sur un serveur privé qui vous appartient.",
-      "sub": ""
+      "kicker": "Étape 3 · Centraliser",
+      "line": "Et on le réunit sous un même toit.",
+      "sub": "Un serveur privé, en Europe, qui appartient à Acteon."
     },
     "map": {
-      "kicker": "04 · Carte de l’entreprise",
-      "line": "Dans votre serveur, tout est relié : équipes, personnes, dossiers.",
-      "sub": "Qui fait quoi, avec qui, et sur quel sujet."
+      "kicker": "Étape 4 · La carte de l’entreprise",
+      "line": "Le jumeau se dessine, lien par lien.",
+      "sub": "Équipes, personnes, dossiers : qui fait quoi, avec qui, sur quel sujet."
     },
     "meaning": {
-      "kicker": "05 · Carte des sens",
-      "line": "Chaque information est rangée par son sens.",
-      "sub": "Une même idée, dans n’importe quelle langue, au même endroit."
+      "kicker": "Étape 5 · La carte des sens",
+      "line": "Et chaque idée trouve sa place.",
+      "sub": "Rangée par son sens, quelle que soit la langue : français, anglais, espagnol."
     },
     "twin": {
-      "kicker": "06 · Antonin",
-      "line": "Tout converge en un seul esprit.",
-      "sub": "La mémoire complète d’Acteon, prête à servir."
+      "kicker": "Acteo",
+      "line": "Ainsi naît Acteo, la mémoire d’Acteon.",
+      "sub": "Tout ce que l’entreprise sait, réuni en un seul esprit."
     },
     "ask": {
-      "kicker": "Avec Antonin",
-      "line": "Posez-lui n’importe quelle question.",
+      "kicker": "Demain",
+      "line": "Maintenant, posez-lui une question.",
       "sub": ""
     }
   },
@@ -273,6 +273,6 @@
       "Graphe · CAPA-058",
       "ERP · requête SQL"
     ],
-    "meta": "Antonin · 4 sources croisées · 3 mémoires · réponse en 6 s"
+    "meta": "Acteo · 4 sources croisées · 3 mémoires · réponse en 6 s"
   }
 }

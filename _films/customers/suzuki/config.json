@@ -1,0 +1,293 @@
+{
+  "slug": "suzuki",
+  "lang": "es",
+  "company": "Suzuki",
+  "twin": "Mellizo",
+  "pageTitle": "Mellizo × Suzuki · Todo lo que sabe Suzuki, en un Cerebro",
+  "description": "Un video de un minuto preparado para Suzuki: sus datos, conectados en una IA privada que responde con fuentes.",
+  "logo": {
+    "file": "suzuki-logo-dark.png",
+    "alt": "Suzuki",
+    "width": 116,
+    "height": 28
+  },
+  "headline": "Todo lo que sabe Suzuki, en un Cerebro.",
+  "endHeadline": "Todo lo que sabe Suzuki, en un Cerebro.",
+  "cta": {
+    "label": "Construyamos el de Suzuki",
+    "href": "https://cal.com/tomas-ploquin-ebghp6/20min",
+    "cal": "tomas-ploquin-ebghp6/20min"
+  },
+  "booking": {
+    "intro": "Llamada inicial · 20 min",
+    "title": "Agenda una llamada con Mellizo",
+    "sub": "Habla directo con los ingenieros que lo construirían.",
+    "points": [
+      "Cómo funciona hoy la operación de Suzuki",
+      "Dónde la IA rinde primero",
+      "Cómo sería un primer sprint"
+    ],
+    "foot": "20 min · Videollamada",
+    "pick": "Elige un horario",
+    "close": "Cerrar",
+    "loading": "Cargando calendario…",
+    "open": "Abrir el calendario ↗"
+  },
+  "ui": {
+    "play": "Reproducir el video",
+    "hint": "Un video de un minuto",
+    "filmLabel": "Video: cómo funcionaría Mellizo en Suzuki",
+    "rewind": "Retroceder",
+    "pause": "Pausa",
+    "resume": "Reproducir",
+    "skip": "Ir al final",
+    "replay": "Ver de nuevo",
+    "language": "Idioma"
+  },
+  "systems": [
+    {
+      "name": "Outlook",
+      "weight": 3
+    },
+    {
+      "name": "Teams",
+      "weight": 2
+    },
+    {
+      "name": "SharePoint",
+      "weight": 2
+    },
+    {
+      "name": "Excel",
+      "weight": 1
+    },
+    {
+      "name": "CRM",
+      "weight": 1.4
+    },
+    {
+      "name": "ERP",
+      "weight": 1.2
+    },
+    {
+      "name": "Tickets",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    {
+      "label": "Outlook · Logística",
+      "text": "« Embarque del Ertiga reprogramado al 15 de dic. »",
+      "system": "Outlook"
+    },
+    {
+      "label": "Junta de Teams",
+      "text": "Junta con agencias · 22 nov. · 52 min",
+      "system": "Teams"
+    },
+    {
+      "label": "ERP",
+      "text": "Embarque MX-112 · 180 × Ertiga · Bajío",
+      "system": "ERP"
+    },
+    {
+      "label": "CRM",
+      "text": "Agencia León · 34 clientes en espera",
+      "system": "CRM"
+    },
+    {
+      "label": "Garantías · tickets",
+      "text": "TK-311 · retraso de entrega · abierto",
+      "system": "Tickets"
+    },
+    {
+      "label": "SharePoint",
+      "text": "Contrato de distribución · agencias 2026",
+      "system": "SharePoint"
+    },
+    {
+      "label": "Excel",
+      "text": "Meta de ventas Q4 · por modelo",
+      "system": "Excel"
+    },
+    {
+      "label": "Outlook · Ventas",
+      "text": "« ¿Cuándo llega la unidad? El cliente ya dio el enganche. »",
+      "system": "Outlook"
+    },
+    {
+      "label": "Legal",
+      "text": "Profeco · plazos de entrega garantizados",
+      "system": "SharePoint"
+    },
+    {
+      "label": "Chat de Teams",
+      "text": "« ¿Quién autoriza mover unidades del Norte? »",
+      "system": "Teams"
+    }
+  ],
+  "etl": {
+    "headers": [
+      "1 · Extraer",
+      "2 · Transformar",
+      "3 · Cargar"
+    ],
+    "prism": "Limpios · Vinculados · Protegidos",
+    "server": "Tu servidor privado",
+    "serverTags": [
+      "Aislado",
+      "Es tuyo"
+    ]
+  },
+  "map": {
+    "_hotPath": "topics[0] → people[3] → topics[1] → topics[2] → topics[3]. people[j] sits in team [0,1,1,2,2,3,3,4,4,5,5,6,7,8,8][j].",
+    "teams": [
+      "Dirección",
+      "Agencias",
+      "Logística",
+      "Operaciones",
+      "Garantías",
+      "Producto",
+      "Legal",
+      "Finanzas",
+      "Postventa"
+    ],
+    "people": [
+      "Ricardo M.",
+      "Ana L.",
+      "Jorge P.",
+      "Daniela R.",
+      "Luis G.",
+      "Fernanda T.",
+      "Carlos V.",
+      "Mariana S.",
+      "Andrés H.",
+      "Sofía C.",
+      "Diego N.",
+      "Paola E.",
+      "Roberto F.",
+      "Valeria O.",
+      "Emilio J."
+    ],
+    "topics": [
+      "Embarque MX-112",
+      "Ertiga",
+      "Agencias Bajío",
+      "Inventario Norte",
+      "Meta Q4",
+      "Lázaro Cárdenas",
+      "Agencia León",
+      "Swift",
+      "Contrato de distribución",
+      "Financiamiento",
+      "Junta con agencias"
+    ]
+  },
+  "meaning": {
+    "clusters": [
+      "Retrasos de embarques",
+      "Ventas perdidas",
+      "Garantías y servicio",
+      "Precios y competencia",
+      "Financiamiento y crédito",
+      "Metas y finanzas",
+      "Procesos de agencias"
+    ],
+    "phrases": [
+      [
+        "ES",
+        "« Las unidades llegan tarde »"
+      ],
+      [
+        "EN",
+        "“The vehicle shipment is late”"
+      ],
+      [
+        "JA",
+        "「出荷が遅れています」"
+      ]
+    ],
+    "same": "Retraso de embarque",
+    "sameNote": "1 sola idea · 3 idiomas"
+  },
+  "scenes": {
+    "intro": {
+      "kicker": "Hoy",
+      "line": "El conocimiento de Suzuki está en todas partes. Y en ninguna.",
+      "sub": "Correos, juntas, documentos, hojas de cálculo, CRM, ERP, agencias: sistemas que no se hablan entre sí."
+    },
+    "extract": {
+      "kicker": "01 · Extraer",
+      "line": "Nos conectamos a todos tus sistemas.",
+      "sub": "Microsoft 365, Google Workspace, CRM, ERP, tickets. Solo lectura."
+    },
+    "transform": {
+      "kicker": "02 · Transformar",
+      "line": "Tus datos se limpian, se vinculan y se protegen.",
+      "sub": ""
+    },
+    "load": {
+      "kicker": "03 · Cargar",
+      "line": "Y se cargan en un servidor privado que es tuyo.",
+      "sub": ""
+    },
+    "map": {
+      "kicker": "04 · Mapa de la empresa",
+      "line": "En tu servidor, todo está conectado: agencias, personas, modelos.",
+      "sub": "De la importación a la agencia, y de la agencia al cliente."
+    },
+    "meaning": {
+      "kicker": "05 · Mapa de significados",
+      "line": "Cada dato se ordena por su significado.",
+      "sub": "La misma idea, en cualquier idioma, en el mismo lugar."
+    },
+    "twin": {
+      "kicker": "06 · El Mellizo de Suzuki",
+      "line": "Todo converge en una sola mente.",
+      "sub": "El gemelo de Suzuki: toda su memoria, lista para ayudarte."
+    },
+    "ask": {
+      "kicker": "Con Mellizo",
+      "line": "Pregúntale lo que quieras.",
+      "sub": ""
+    }
+  },
+  "ask": {
+    "persona": "Dirección comercial",
+    "question": "¿Por qué vamos atrasados en la meta de ventas este trimestre? ¿Qué modelos se están quedando atrás?",
+    "thinking": [
+      "Entender la pregunta · meta de ventas, trimestre, modelos",
+      "Buscar por significado · correos y juntas",
+      "Seguir los vínculos · embarque → modelo → agencias",
+      "Verificar las cifras · consulta SQL en el ERP",
+      "Redactar la respuesta, con fuentes"
+    ],
+    "snippets": [
+      {
+        "label": "Vectores · correo de Logística",
+        "text": "« Embarque del Ertiga reprogramado al 15 de dic. »"
+      },
+      {
+        "label": "Vectores · junta con agencias",
+        "text": "« Estamos perdiendo ventas por falta de unidades. »"
+      },
+      {
+        "label": "Grafo · vínculos",
+        "text": "Embarque MX-112 → Ertiga → 12 agencias Bajío"
+      },
+      {
+        "label": "Base SQL · ERP",
+        "text": "180 unidades en tránsito · Bajío 112 · Occidente 68",
+        "code": "estatus = 'en tránsito'"
+      }
+    ],
+    "answer": "El Ertiga es el que va atrás: el embarque de noviembre se reprogramó al 15 de diciembre [1] y 180 unidades siguen en tránsito, sobre todo para el Bajío [4]. Ese embarque abastece a 12 agencias de la región [3], que ya reportan ventas perdidas por falta de unidades [2]. Te sugiero reasignar inventario de la región Norte esta semana.",
+    "citations": [
+      "Correo de Logística · 18 nov.",
+      "Junta con agencias · 22 nov.",
+      "Grafo · embarque MX-112",
+      "ERP · consulta SQL"
+    ],
+    "meta": "Mellizo · 4 fuentes · 3 memorias · respuesta en 6 s"
+  }
+}

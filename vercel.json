@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "redirects": [
+    { "source": "/platform", "destination": "/platform.html", "permanent": false },
+    { "source": "/industries", "destination": "/industries.html", "permanent": false },
+    { "source": "/:a([^./]+)", "destination": "/:a/", "permanent": true },
+    { "source": "/:a([^./]+)/:b([^./]+)", "destination": "/:a/:b/", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/(.*)", "destination": "https://mellizo-demos.vercel.app/$1" }
+  ]
+}

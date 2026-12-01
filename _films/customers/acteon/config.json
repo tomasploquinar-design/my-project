@@ -1,0 +1,103 @@
+{
+  "slug": "acteon",
+  "lang": "fr",
+  "company": "Actéon",
+  "twin": "Antonin",
+  "pageTitle": "Antonin pour Actéon · Mellizo",
+
+  "logo": { "file": "acteon-logo-dark.png", "alt": "Actéon", "width": 156, "height": 28 },
+
+  "headline": "Et si Actéon savait tout ce qu’Actéon sait ?",
+  "endHeadline": "Un Actéon qui sait tout ce qu’Actéon sait.",
+  "cta": { "label": "Construisons Antonin ensemble ↗", "href": "https://calendar.app.google/qrS2Bo4DB6YDSV469" },
+
+  "ui": {
+    "play": "Lancer le film",
+    "filmLabel": "Film : comment fonctionne Antonin",
+    "rewind": "Revenir en arrière",
+    "pause": "Pause",
+    "resume": "Lecture",
+    "skip": "Passer à la fin",
+    "replay": "Revoir le film"
+  },
+
+  "systems": [
+    { "name": "Outlook",    "weight": 3 },
+    { "name": "Teams",      "weight": 2 },
+    { "name": "SharePoint", "weight": 2 },
+    { "name": "Excel",      "weight": 1 },
+    { "name": "Salesforce", "weight": 1.4 },
+    { "name": "ERP",        "weight": 1.2 },
+    { "name": "Qualité",    "weight": 1 }
+  ],
+
+  "sources": [
+    { "label": "Outlook · Achats",  "text": "« Livraison des capteurs décalée au 20 déc. »",   "system": "Outlook" },
+    { "label": "Réunion Teams",     "text": "Revue qualité · 21 nov. · 48 min",                "system": "Teams" },
+    { "label": "ERP",               "text": "Commande 4471 · 40 × X-Mind · Ibérie",            "system": "ERP" },
+    { "label": "Salesforce",        "text": "Distributeur Ibérie · 2 relances",                "system": "Salesforce" },
+    { "label": "Qualité · QMS",     "text": "CAPA-058 · circuit fournisseur · ouverte",        "system": "Qualité" },
+    { "label": "SharePoint",        "text": "Notice IFU v3.2 · espagnol",                      "system": "SharePoint" },
+    { "label": "Excel",             "text": "Budget T4 · Imagerie Europe",                     "system": "Excel" },
+    { "label": "Outlook · Ventes",  "text": "« Seguimos sin confirmación escrita… »",          "system": "Outlook" },
+    { "label": "Réglementaire",     "text": "Dossier MDR · recertification 2027",              "system": "SharePoint" },
+    { "label": "Chat Teams",        "text": "« Qui valide le second fournisseur ? »",          "system": "Teams" }
+  ],
+
+  "etl": {
+    "headers": ["1 · Extraire", "2 · Transformer", "3 · Charger"],
+    "prism": "Nettoyées · Reliées · Sécurisées",
+    "server": "Serveur privé d’Actéon",
+    "serverTags": ["En Europe", "Isolé", "Propriété d’Actéon"]
+  },
+
+  "map": {
+    "_slots": "9 nodes, fixed layout. Slots 0→1→3→5→6 light up as the 'hot path'. 0 left, 1 top-left, 2 bottom-left, 3 centre, 4 top, 5 top-right, 6 right, 7 bottom, 8 bottom-right.",
+    "nodes": ["Distributeurs", "Ventes", "Service client", "Production", "Finance", "Achats", "Fournisseurs", "Qualité", "Réglementaire"]
+  },
+
+  "meaning": {
+    "clusters": ["Retards fournisseurs", "Engagements clients", "Non-conformités", "Prix & concurrence", "Réglementation MDR"],
+    "phrases": [
+      ["FR", "« Les capteurs arrivent en retard »"],
+      ["EN", "« Sensor delivery is delayed »"],
+      ["ES", "« Retraso en los sensores »"]
+    ],
+    "same": "Retard des capteurs",
+    "sameNote": "1 seule idée · 3 langues"
+  },
+
+  "scenes": {
+    "intro":     { "kicker": "Aujourd’hui",            "line": "Le savoir d’Actéon est partout. Et nulle part.", "sub": "Outlook, Teams, SharePoint, Excel, Salesforce, l’ERP, la qualité : des systèmes qui ne se parlent pas." },
+    "extract":   { "kicker": "01 · Extraire",          "line": "On se connecte à tous vos systèmes.", "sub": "Microsoft 365, Salesforce, ERP, qualité. En lecture seule." },
+    "transform": { "kicker": "02 · Transformer",       "line": "Vos données sont nettoyées, reliées et sécurisées.", "sub": "" },
+    "load":      { "kicker": "03 · Charger",           "line": "Puis chargées sur un serveur privé qui vous appartient.", "sub": "" },
+    "map":       { "kicker": "04 · Cartographie",      "line": "Dans votre serveur, tout est relié : la carte vivante de l’entreprise.", "sub": "Qui fait quoi, avec qui, et dans quel ordre." },
+    "meaning":   { "kicker": "05 · Vecteurs de sens",  "line": "Chaque information est rangée par son sens.", "sub": "Une même idée, dans n’importe quelle langue, au même endroit." },
+    "twin":      { "kicker": "06 · Antonin",           "line": "Tout converge en un seul esprit.", "sub": "La mémoire complète d’Actéon, prête à servir." },
+    "ask":       { "kicker": "Avec Antonin",           "line": "Posez-lui n’importe quelle question.", "sub": "" }
+  },
+
+  "ask": {
+    "persona": "Direction générale",
+    "question": "Pourquoi l’Imagerie Europe est-elle en retard sur le budget au T4 ?",
+    "thinking": [
+      "Comprendre la question · imagerie, retard, T4",
+      "Chercher par le sens · e-mails et réunions",
+      "Suivre les liens · fournisseur → commande → CAPA",
+      "Vérifier les chiffres · requête SQL sur l’ERP",
+      "Rédiger la réponse, sources à l’appui"
+    ],
+    "_snippets": "Exactly 4, in citation order [1]–[4]. 1–2 appear on the left, 3–4 on the right. 'code' is optional.",
+    "snippets": [
+      { "label": "Vecteurs · e-mail Achats",  "text": "« Livraison des capteurs décalée au 20 déc. »" },
+      { "label": "Vecteurs · réunion Teams",  "text": "« Pour le PCB, il faut un responsable. »" },
+      { "label": "Graphe · liens",            "text": "Fournisseur capteurs → Commande 4471 → CAPA-058" },
+      { "label": "Base SQL · ERP",            "text": "40 unités bloquées · Ibérie 26 · DACH 14", "code": "statut = 'attente composants'" }
+    ],
+    "_answer": "Mark citations with [1]…[4], each as its own word followed by a space or punctuation.",
+    "answer": "Un fournisseur de capteurs a décalé ses livraisons au 20 décembre [1] : 40 unités X-Mind sont bloquées, surtout en Ibérie [4]. Le second fournisseur attend la clôture de la CAPA-058 [3], qui n’a toujours pas de responsable [2]. Je vous propose d’en prioriser la qualification cette semaine.",
+    "citations": ["E-mail Achats · 14 nov.", "Réunion Teams · 21 nov.", "Graphe · CAPA-058", "ERP · requête SQL"],
+    "meta": "Antonin · 4 sources croisées · 3 mémoires · réponse en 6 s"
+  }
+}

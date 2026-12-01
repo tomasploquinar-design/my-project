@@ -1,0 +1,48 @@
+# Rebuilds every customer film when the shared template or any config changes on main,
+# so a change to _films/template.html reaches /demo/, /acteon/ and every other demo in one push.
+name: Build customer films
+
+on:
+  push:
+    branches: [main]
+    paths: ["_films/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # commit the rebuilt pages
+  pages: write      # ask GitHub Pages to redeploy
+
+concurrency:
+  group: build-films
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build every film
+        run: python3 _films/build.py --all
+
+      - name: Commit the rebuilt pages
+        id: commit
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Built pages were already up to date."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Rebuild customer films from _films/"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Pushes made with the workflow token don't always start a Pages deploy, so request one.
+      - name: Redeploy GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"

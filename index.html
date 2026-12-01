@@ -96,62 +96,89 @@
 
     .statement p.label { font-size: 12px; line-height: 1.4; letter-spacing: .08em; color: var(--muted); margin: 0 0 28px; }
 
-    /* ---- Hero: the gap between technology and implementation ---- */
-    .gap { position: relative; width: min(1100px, 100%); display: grid; grid-template-columns: 1fr 260px 1fr; gap: 40px; text-align: left; color: var(--on-brand); }
-    .gap-side { display: flex; flex-direction: column; gap: 10px; }
-    .gap .label { margin: 0 0 12px; color: var(--on-brand-muted); }
-    .gap .label::before { background: var(--on-brand); }
-    .gap h3 { margin: 0; font-weight: 300; font-size: clamp(30px, 3vw, 40px); letter-spacing: -0.03em; line-height: 1.1; }
-    .gap-side p:not(.label) { margin: 0; color: var(--on-brand-muted); font-size: 16px; max-width: 24em; }
-    .bars { margin-top: auto; padding-top: 28px; height: 240px; display: flex; align-items: flex-end; gap: 8px; }
-    .bars i { flex: 1; height: var(--h); background: var(--on-brand); border-radius: 3px; }
-    .bars i:nth-child(1) { opacity: .35; } .bars i:nth-child(2) { opacity: .5; } .bars i:nth-child(3) { opacity: .7; } .bars i:nth-child(4) { opacity: 1; }
-    .bars-close i { animation: close-gap 7s ease-in-out infinite; }
-    @keyframes close-gap {
-      0%, 22% { height: var(--h); opacity: .4; }
-      55%, 85% { height: var(--to); opacity: .95; }
-      100% { height: var(--h); opacity: .4; }
-    }
-    .gap-mid { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; border-inline: 1px dashed rgba(255, 255, 255, .55); padding: 0 22px; }
-    .gap-mid .label { margin: 0; }
-    .gap-chip { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; background: var(--tile-ink); color: #f3f0ea; border-radius: 10px; font-size: 18px; }
-    .gap-chip svg { color: var(--accent); }
-    .gap-mid p:not(.label) { margin: 0; font-size: 15px; color: var(--on-brand); }
+    /* ---- Hero: company context -> Mellizo -> first agent in production ---- */
+    .flow { position: relative; width: min(1120px, 100%); display: grid; grid-template-columns: 1fr 56px 1fr 56px 1fr; grid-template-rows: auto 1fr; row-gap: 26px; align-items: stretch; text-align: left; color: var(--on-brand); }
+    .fl-col { grid-row: span 2; display: grid; grid-template-rows: subgrid; min-width: 0; }
+    .fl-head { display: flex; flex-direction: column; gap: 10px; }
+    .fl-pipe { grid-row: 2; }
+    .flow > :nth-child(1) { grid-column: 1; } .flow > :nth-child(2) { grid-column: 2; } .flow > :nth-child(3) { grid-column: 3; } .flow > :nth-child(4) { grid-column: 4; } .flow > :nth-child(5) { grid-column: 5; }
+    .fl-col { grid-row: 1 / span 2; }
+    .flow .label { margin: 0 0 6px; color: var(--on-brand-muted); font-size: 11px; }
+    .flow .label::before { background: var(--on-brand); }
+    .flow h3 { margin: 0; font-weight: 300; font-size: clamp(24px, 2.3vw, 32px); letter-spacing: -0.03em; line-height: 1.1; }
+    .fl-head > p:not(.label) { margin: 0; color: var(--on-brand-muted); font-size: 15px; max-width: 22em; }
+    .fl-vis { display: flex; flex-direction: column; justify-content: center; gap: 8px; min-height: 250px; }
 
-    /* ---- How we work: brain + body ---- */
-    .anatomy { position: relative; display: grid; grid-template-columns: 340px 150px 1fr; border: 1px solid var(--line); background: var(--surface); margin-bottom: 56px; }
-    .ana-brain { border-radius: 0; padding: 32px 30px 30px; display: flex; flex-direction: column; gap: 18px; min-height: 440px; }
-    .ana-brain .label { margin: 0; color: var(--on-brand-muted); }
-    .ana-brain .label::before { background: var(--on-brand); }
-    .ana-graph { width: 100%; max-width: 230px; align-self: center; overflow: visible; margin-block: auto; }
-    .ana-edges path { fill: none; stroke: var(--on-brand); stroke-opacity: .35; stroke-width: 1; }
+    /* 01 sources */
+    .src { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px dashed rgba(255, 246, 240, .45); border-radius: 8px; font-size: 14px; background: rgba(255, 246, 240, .06); transition: background .5s, border-color .5s, transform .5s; }
+    .src:nth-child(odd) { margin-right: 18%; } .src:nth-child(even) { margin-left: 12%; }
+    .src .mono { margin-left: auto; font-size: 10px; letter-spacing: .08em; color: var(--on-brand-muted); }
+    .src svg { flex-shrink: 0; opacity: .85; }
+    .flow[data-step] .src { border-style: solid; border-color: rgba(255, 246, 240, .7); background: rgba(255, 246, 240, .16); }
+    .flow[data-step="0"] .src { border-style: dashed; border-color: rgba(255, 246, 240, .45); background: rgba(255, 246, 240, .06); }
+    .flow:not([data-step="0"]) .src { margin-inline: 0; }
+
+    /* pipes */
+    .fl-pipe { position: relative; }
+    .fl-pipe::before { content: ""; position: absolute; left: 8px; right: 8px; top: 50%; border-top: 1px dashed rgba(255, 246, 240, .6); }
+    .fl-pipe i { position: absolute; top: 50%; left: 8px; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 1px; background: var(--on-brand); opacity: 0; }
+    .flow.run-a .fl-pipe.a i, .flow.run-b .fl-pipe.b i { animation: fl-pkt 1.1s linear infinite; }
+    .fl-pipe i:nth-child(2) { animation-delay: .37s !important; } .fl-pipe i:nth-child(3) { animation-delay: .74s !important; }
+    @keyframes fl-pkt { 0% { left: 8px; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 8px); opacity: 0; } }
+
+    /* 02 platform */
+    .fl-core { background: var(--tile-ink); color: #f3f0ea; border-radius: 12px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 30px 60px -28px rgba(30, 8, 0, .7); }
+    .fl-core .label { color: #a19b90; margin: 0; }
+    .fl-core .label::before { background: var(--accent); }
+    .fl-core > p { margin: 0; font-size: 13px; color: #a19b90; }
+    .fl-brand { display: flex; align-items: center; gap: 8px; font-size: 16px; }
+    .fl-brand svg { color: var(--accent); }
+    .ctx { list-style: none; margin: 0; padding: 0; border-top: 1px solid #2a2825; }
+    .ctx li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #2a2825; font-size: 13px; color: #6a655c; transition: color .4s; }
+    .ctx li b { font-weight: 400; }
+    .ctx li .mono { margin-left: auto; font-size: 10px; letter-spacing: .08em; opacity: 0; transition: opacity .4s; color: #4cc38a; }
+    .ctx li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #3a3733; flex-shrink: 0; transition: background .4s, box-shadow .4s; }
+    .ctx li.on { color: #f3f0ea; }
+    .ctx li.on .mono { opacity: 1; }
+    .ctx li.on::before { background: #4cc38a; box-shadow: 0 0 0 3px rgba(76, 195, 138, .2); }
+
+    /* 03 agents */
+    .agent { background: #fff6f0; color: #0f0e0c; border-radius: 12px; padding: 14px 16px; display: grid; gap: 10px; box-shadow: 0 24px 50px -22px rgba(40, 12, 0, .6); opacity: 0; transform: translateY(8px); transition: opacity .5s, transform .5s; }
+    .agent.in { opacity: 1; transform: none; }
+    .agent-top { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+    .agent-top .mono { font-size: 10px; letter-spacing: .08em; color: #8b857b; }
+    .pill { margin-left: auto; font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border-radius: 99px; background: #f3e3c8; color: #8a5a12; white-space: nowrap; }
+    .agent.live .pill { background: #d6f0e2; color: #17704a; }
+    .pill .lv, .agent.live .pill .bd { display: none; } .agent.live .pill .lv { display: inline; }
+    .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .days i { height: 6px; border-radius: 2px; background: #eadfd6; transition: background .25s; }
+    .days i.on { background: var(--brand); }
+    .agent.live .days i.on { background: #1f8a5b; }
+    .days-l { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; letter-spacing: .08em; color: #8b857b; text-transform: uppercase; }
+    .days-l b { font-weight: 500; color: #0f0e0c; }
+    .next { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px dashed rgba(255, 246, 240, .6); border-radius: 10px; font-size: 14px; color: var(--on-brand); opacity: 0; transform: translateY(8px); transition: opacity .5s, transform .5s; }
+    .next.in { opacity: .9; transform: none; }
+    .next .mono { margin-left: auto; font-size: 10px; letter-spacing: .08em; color: var(--on-brand-muted); }
+
+    /* ---- How we work: platform + agents ---- */
+    .layer-intro .ana-graph { width: 100%; max-width: 170px; align-self: center; overflow: visible; margin: 14px 0 -6px; }
+    .ana-edges path { fill: none; stroke: var(--on-brand); stroke-opacity: .35; stroke-width: 1; transition: stroke-opacity .3s; }
     .ana-nodes circle { fill: var(--on-brand); fill-opacity: .8; }
     .ana-core { fill: var(--on-brand); }
     .ana-halo { fill: var(--on-brand); fill-opacity: 0; transform-box: fill-box; transform-origin: center; }
-    .anatomy.fire .ana-halo { animation: ana-fire .9s ease-out; }
-    .anatomy.fire .ana-edges path { stroke-opacity: .7; transition: stroke-opacity .2s; }
+    #how-brain.fire .ana-halo { animation: ana-fire .9s ease-out; }
+    #how-brain.fire .ana-edges path { stroke-opacity: .7; }
     @keyframes ana-fire { from { fill-opacity: .5; transform: scale(.6); } to { fill-opacity: 0; transform: scale(2.4); } }
-    .ana-copy h3 { margin: 0 0 8px; font-weight: 400; font-size: 28px; letter-spacing: -0.03em; }
-    .ana-copy p { margin: 0; font-size: 15px; }
-    .ana-brain .ana-copy p { color: var(--on-brand-muted); }
-    .ana-body { padding: 32px 30px 30px; display: flex; flex-direction: column; gap: 22px; }
-    .ana-body .label { margin: 0; }
-    .ana-body .ana-copy { margin-top: auto; }
-    .ana-body .ana-copy p { color: var(--muted); max-width: 34em; }
+    .agents-body { border-left: 1px solid var(--line); background: var(--surface); padding: 28px 30px; display: flex; flex-direction: column; gap: 26px; }
     .limbs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
     .limb { display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; align-items: center; padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px; font-size: 15px; transition: border-color .3s, background .3s; }
     .limb-st { font-size: 10px; color: var(--ok); opacity: 0; transition: opacity .3s; }
     .limb.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
     .limb.on .limb-st { opacity: 1; }
-    .ana-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-    .ana-svg .nerve { fill: none; stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 3 4; transition: stroke .3s; }
-    .ana-svg .nerve.hot { stroke: var(--accent); stroke-dasharray: none; stroke-width: 1.5; }
-    .ana-svg .pk { fill: var(--accent); }
-    .ana-svg .pk.in { fill: var(--faint); }
-    @media (prefers-reduced-motion: reduce) {
-      .bars-close i { animation: none; opacity: .4 !important; }
-      .anatomy.fire .ana-halo { animation: none; }
-    }
+    .steps { list-style: none; margin: 0; padding: 22px 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .steps .mono { display: block; font-size: 11px; color: var(--accent); margin-bottom: 8px; }
+    .steps p { margin: 0; font-size: 15px; color: var(--ink); }
+    @media (prefers-reduced-motion: reduce) { #how-brain.fire .ana-halo { animation: none; } }
 
     /* ---- Company brain demo ---- */
     .brain { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); overflow: hidden; box-shadow: 0 40px 80px -46px rgba(40, 12, 0, .35); }
@@ -241,14 +268,17 @@
       .layer .cells > * { border-right: 0; border-bottom: 1px solid var(--line); }
       .layer .cells > :last-child { border-bottom: 0; }
       .layer-link { padding-left: 30px; }
-      .gap { grid-template-columns: 1fr; gap: 28px; }
-      .gap-mid { border-inline: 0; border-block: 1px dashed rgba(255, 255, 255, .55); padding: 24px 0; }
-      .bars { height: 140px; }
-      .anatomy { grid-template-columns: 1fr; }
-      .ana-brain { min-height: 0; }
-      .ana-graph { max-width: 180px; }
-      .ana-nerves { height: 40px; position: relative; }
-      .ana-nerves::before { content: ""; position: absolute; left: 50%; top: 6px; bottom: 6px; border-left: 1px dashed var(--line-strong); }
+      .flow { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 0; }
+      .fl-col { grid-row: auto; display: flex; flex-direction: column; gap: 20px; }
+      .fl-pipe { grid-row: auto; }
+      .flow > * { grid-column: 1 !important; }
+      .fl-vis { min-height: 0; }
+      .fl-pipe { height: 48px; }
+      .fl-pipe::before { left: 50%; right: auto; top: 6px; bottom: 6px; border-top: 0; border-left: 1px dashed rgba(255, 246, 240, .6); }
+      .fl-pipe i { left: 50%; top: 6px; margin: -3.5px 0 0 -3.5px; }
+      @keyframes fl-pkt { 0% { top: 6px; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: calc(100% - 6px); opacity: 0; } }
+      .agents-body { border-left: 0; border-top: 1px solid var(--line); padding: 22px 20px; }
+      .steps { grid-template-columns: 1fr; gap: 16px; }
       .brain-flow { grid-template-columns: 1fr; grid-auto-rows: auto; padding: 22px 20px; }
       .pipe { height: 36px; }
       .pipe::before { left: 50%; right: auto; top: 6px; bottom: 6px; border-top: 0; border-left: 1px dashed var(--line-strong); }
@@ -334,26 +364,57 @@
     <div class="wrap">
       <div class="stage hero-stage">
         <svg class="contours" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true" data-contours="600,690"></svg>
-        <div class="gap" role="img" aria-label="AI models have advanced far; implementation at Latin American companies has fallen behind. Mellizo closes the gap.">
-          <div class="gap-side">
-            <p class="label mono"><span data-l="en">01 · The technology</span><span data-l="es">01 · La tecnología</span></p>
-            <h3><span data-l="en">AI models</span><span data-l="es">Modelos de IA</span></h3>
-            <p><span data-l="en">They've advanced enormously. Capability is no longer the bottleneck.</span><span data-l="es">Han avanzado muchísimo. La capacidad ya no es el cuello de botella.</span></p>
-            <div class="bars" aria-hidden="true"><i style="--h:30%"></i><i style="--h:48%"></i><i style="--h:70%"></i><i style="--h:100%"></i></div>
+        <div class="flow" data-flow role="img" aria-label="Your company context, scattered across ERP, CRM, WhatsApp, Excel and your team, is connected by Mellizo into one operational context. Your first agent is built on top and goes live in days, and the next ones follow.">
+          <div class="fl-col">
+            <div class="fl-head">
+              <p class="label mono"><span data-l="en">01 · Your company context</span><span data-l="es">01 · El contexto de tu empresa</span></p>
+              <h3><span data-l="en">Scattered everywhere</span><span data-l="es">Disperso en todos lados</span></h3>
+              <p><span data-l="en">In your ERP, WhatsApp, spreadsheets and people's heads.</span><span data-l="es">En tu ERP, WhatsApp, Excel y la cabeza de tu equipo.</span></p>
+            </div>
+            <div class="fl-vis" aria-hidden="true">
+              <div class="src"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><ellipse cx="7" cy="3.5" rx="5" ry="2" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M2 3.5v7c0 1.1 2.2 2 5 2s5-.9 5-2v-7M2 7c0 1.1 2.2 2 5 2s5-.9 5-2" fill="none" stroke="currentColor" stroke-width="1.2"/></svg> ERP <span class="mono">SAP · Odoo</span></div>
+              <div class="src"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 11.5 3 9A5 5 0 1 1 5 11z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg> WhatsApp <span class="mono"><span data-l="en">Orders</span><span data-l="es">Pedidos</span></span></div>
+              <div class="src"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="2" width="11" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M1.5 5.5h11M1.5 8.7h11M5.5 2v10" stroke="currentColor" stroke-width="1.2"/></svg> Excel <span class="mono"><span data-l="en">Prices</span><span data-l="es">Precios</span></span></div>
+              <div class="src"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="3" width="11" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="m2 3.5 5 4 5-4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg> <span data-l="en">Email</span><span data-l="es">Correo</span> <span class="mono">CRM</span></div>
+              <div class="src"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M2 12.5c.6-2.4 2.6-3.6 5-3.6s4.4 1.2 5 3.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg> <span data-l="en">Your team</span><span data-l="es">Tu equipo</span> <span class="mono"><span data-l="en">Know-how</span><span data-l="es">Criterio</span></span></div>
+            </div>
           </div>
-          <div class="gap-mid">
-            <p class="label mono"><span data-l="en">The gap</span><span data-l="es">El gap</span></p>
-            <span class="gap-chip">
-              <svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><circle cx="8" cy="11" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="11" r="6.6" fill="currentColor" fill-opacity=".35" stroke="currentColor" stroke-width="1.6"/></svg>
-              Mellizo
-            </span>
-            <p><span data-l="en">Connects the data, understands the business and leaves it working.</span><span data-l="es">Conecta los datos, entiende el negocio y lo deja funcionando.</span></p>
+          <div class="fl-pipe a" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="fl-col">
+            <div class="fl-head">
+              <p class="label mono"><span data-l="en">02 · The platform</span><span data-l="es">02 · La plataforma</span></p>
+              <h3><span data-l="en">Mellizo makes it operational</span><span data-l="es">Mellizo lo vuelve operativo</span></h3>
+              <p><span data-l="en">Connected, cleaned and kept in sync.</span><span data-l="es">Conectado, ordenado y siempre al día.</span></p>
+            </div>
+            <div class="fl-vis" aria-hidden="true">
+            <div class="fl-core">
+              <span class="fl-brand"><svg width="18" height="18" viewBox="0 0 22 22" aria-hidden="true"><circle cx="8" cy="11" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="11" r="6.6" fill="currentColor" fill-opacity=".35" stroke="currentColor" stroke-width="1.6"/></svg> Mellizo</span>
+              <ul class="ctx">
+                <li><b><span data-l="en">Customers</span><span data-l="es">Clientes</span></b><span class="mono"><span data-l="en">Synced</span><span data-l="es">Sincronizado</span></span></li>
+                <li><b><span data-l="en">Orders &amp; inventory</span><span data-l="es">Pedidos e inventario</span></b><span class="mono"><span data-l="en">Synced</span><span data-l="es">Sincronizado</span></span></li>
+                <li><b><span data-l="en">Prices &amp; terms</span><span data-l="es">Precios y condiciones</span></b><span class="mono"><span data-l="en">Synced</span><span data-l="es">Sincronizado</span></span></li>
+                <li><b><span data-l="en">How your team decides</span><span data-l="es">Cómo decide tu equipo</span></b><span class="mono"><span data-l="en">Mapped</span><span data-l="es">Mapeado</span></span></li>
+              </ul>
+              <p><span data-l="en">One source of truth agents act on.</span><span data-l="es">Una fuente de verdad para tus agentes.</span></p>
+            </div>
+            </div>
           </div>
-          <div class="gap-side">
-            <p class="label mono"><span data-l="en">02 · The implementation</span><span data-l="es">02 · La implementación</span></p>
-            <h3><span data-l="en">Companies in LatAm</span><span data-l="es">Empresas en LatAm</span></h3>
-            <p><span data-l="en">Systems and implementation have fallen behind.</span><span data-l="es">Los sistemas y la implementación se han quedado atrás.</span></p>
-            <div class="bars bars-close" aria-hidden="true"><i style="--h:14%;--to:30%"></i><i style="--h:18%;--to:48%"></i><i style="--h:20%;--to:70%"></i><i style="--h:24%;--to:100%"></i></div>
+          <div class="fl-pipe b" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="fl-col">
+            <div class="fl-head">
+              <p class="label mono"><span data-l="en">03 · Your agents</span><span data-l="es">03 · Tus agentes</span></p>
+              <h3><span data-l="en">First agent live in days</span><span data-l="es">Tu primer agente, en días</span></h3>
+              <p><span data-l="en">Built on top of your context, in production with your team.</span><span data-l="es">Construido sobre tu contexto, en producción con tu equipo.</span></p>
+            </div>
+            <div class="fl-vis" aria-hidden="true">
+              <div class="agent">
+                <div class="agent-top"><span><span data-l="en">Order intake agent</span><span data-l="es">Agente de pedidos</span></span><span class="pill"><span class="bd"><span data-l="en">Building</span><span data-l="es">Construyendo</span></span><span class="lv">● <span data-l="en">In production</span><span data-l="es">En producción</span></span></span></div>
+                <div class="days"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="days-l"><span><span data-l="en">Day</span><span data-l="es">Día</span> <b data-day>1</b></span><span>WhatsApp → ERP</span></div>
+              </div>
+              <div class="next">+ <span data-l="en">Collections agent</span><span data-l="es">Agente de cobranza</span> <span class="mono"><span data-l="en">Next</span><span data-l="es">Siguiente</span></span></div>
+              <div class="next">+ <span data-l="en">Quoting agent</span><span data-l="es">Agente de cotizaciones</span> <span class="mono"><span data-l="en">Next</span><span data-l="es">Siguiente</span></span></div>
+            </div>
           </div>
         </div>
       </div>
@@ -552,22 +613,21 @@
       <div>
         <p class="label mono"><span data-l="en">How we work</span><span data-l="es">Cómo trabajamos</span></p>
         <h2 class="title">
-          <span data-l="en">A brain that understands your business. A body that puts it to work.</span>
-          <span data-l="es">Un cerebro que entiende tu negocio. Un cuerpo que lo pone a trabajar.</span>
+          <span data-l="en">A platform that understands your company. Agents that do the work.</span>
+          <span data-l="es">Una plataforma que entiende tu empresa. Agentes que hacen el trabajo.</span>
         </h2>
       </div>
       <p class="lead">
-        <span data-l="en">Every engagement has two layers. First we connect your company to the Mellizo brain. Then a small team inside your operation builds the body: the automations that act inside your systems, one sprint at a time.</span>
-        <span data-l="es">Cada proyecto tiene dos capas. Primero conectamos tu empresa al cerebro de Mellizo. Después, un equipo pequeño dentro de tu operación construye el cuerpo: las automatizaciones que actúan dentro de tus sistemas, sprint a sprint.</span>
+        <span data-l="en">First we connect your systems into one company brain. Then our engineers build agents on top of it, inside the tools your team already uses.</span>
+        <span data-l="es">Primero conectamos tus sistemas en un solo cerebro de la empresa. Después nuestros ingenieros construyen agentes sobre él, dentro de las herramientas que tu equipo ya usa.</span>
       </p>
     </div>
 
-    <!-- Brain + body: the two layers, animated -->
-    <div class="anatomy" id="anatomy" role="img"
-         aria-label="The brain (platform) takes in data from your systems, decides, and sends signals to the body (implementation), which acts inside WhatsApp, the ERP, email and Excel.">
-      <div class="ana-brain stage">
+    <!-- 01 · Platform -->
+    <div class="layer" id="how-brain">
+      <div class="layer-intro stage">
         <svg class="contours" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-contours="600,350"></svg>
-        <p class="label mono"><span data-l="en">The brain · Layer 01</span><span data-l="es">El cerebro · Capa 01</span></p>
+        <p class="label mono"><span data-l="en">01 · The platform</span><span data-l="es">01 · La plataforma</span></p>
         <svg class="ana-graph" viewBox="0 0 200 160" aria-hidden="true">
           <g class="ana-edges">
             <path d="M100 80 L40 40"/><path d="M100 80 L160 36"/><path d="M100 80 L36 118"/><path d="M100 80 L162 122"/><path d="M100 80 L100 18"/><path d="M100 80 L100 146"/>
@@ -579,95 +639,52 @@
           <circle class="ana-halo" cx="100" cy="80" r="16"/>
           <circle class="ana-core" cx="100" cy="80" r="7"/>
         </svg>
-        <div class="ana-copy">
-          <h3><span data-l="en">Understands</span><span data-l="es">Entiende</span></h3>
-          <p><span data-l="en">Every system in one source of truth. It knows what happened and decides what to do next.</span><span data-l="es">Todos tus sistemas en una sola fuente de verdad. Sabe qué pasó y decide qué hacer.</span></p>
+        <h3><span data-l="en">The company brain</span><span data-l="es">El cerebro de la empresa</span></h3>
+        <p><span data-l="en">Your systems connected into one live source of truth.</span><span data-l="es">Tus sistemas conectados en una sola fuente de verdad, siempre al día.</span></p>
+        <a class="layer-foot mono" href="#brain"><span data-l="en">Connect once · always live ↑</span><span data-l="es">Se conecta una vez · siempre al día ↑</span></a>
+      </div>
+      <div class="cells cells-3">
+        <div class="cell">
+          <p class="label mono">01 · <span data-l="en">Connect</span><span data-l="es">Conectar</span></p>
+          <h3><span data-l="en">Plug in what you have</span><span data-l="es">Conecta lo que ya tienes</span></h3>
+          <p><span data-l="en">ERP, CRM, WhatsApp, email and Excel. Nothing replaced.</span><span data-l="es">ERP, CRM, WhatsApp, correo y Excel. Sin reemplazar nada.</span></p>
+        </div>
+        <div class="cell">
+          <p class="label mono">02 · <span data-l="en">Unify</span><span data-l="es">Unificar</span></p>
+          <h3><span data-l="en">One source of truth</span><span data-l="es">Una sola fuente de verdad</span></h3>
+          <p><span data-l="en">Clean, connected data about your whole business.</span><span data-l="es">Datos limpios y conectados de todo tu negocio.</span></p>
+        </div>
+        <div class="cell">
+          <p class="label mono">03 · <span data-l="en">Ask</span><span data-l="es">Preguntar</span></p>
+          <h3><span data-l="en">Answers you can trust</span><span data-l="es">Respuestas confiables</span></h3>
+          <p><span data-l="en">Every number traced back to where it came from.</span><span data-l="es">Cada número con su origen a la vista.</span></p>
         </div>
       </div>
+    </div>
 
-      <div class="ana-nerves" aria-hidden="true"></div>
+    <p class="layer-link mono" aria-hidden="true"><span data-l="en">Agents are built on the brain</span><span data-l="es">Los agentes se construyen sobre el cerebro</span></p>
 
-      <div class="ana-body">
-        <p class="label mono"><span data-l="en">The body · Layer 02</span><span data-l="es">El cuerpo · Capa 02</span></p>
-        <ol class="limbs">
+    <!-- 02 · Agents -->
+    <div class="layer" id="how-agents">
+      <div class="layer-intro t-ink">
+        <p class="label mono"><span data-l="en">02 · The agents</span><span data-l="es">02 · Los agentes</span></p>
+        <h3><span data-l="en">Agents at work, in days</span><span data-l="es">Agentes trabajando, en días</span></h3>
+        <p><span data-l="en">Our engineers build them with your team, on top of the brain.</span><span data-l="es">Nuestros ingenieros los construyen con tu equipo, sobre el cerebro.</span></p>
+        <span class="layer-foot mono"><span data-l="en">Sprint by sprint</span><span data-l="es">Sprint a sprint</span></span>
+      </div>
+      <div class="agents-body">
+        <ol class="limbs" aria-label="Examples of agents at work">
           <li class="limb"><span class="sic mono">WA</span><span class="limb-txt"><span data-l="en">WhatsApp order entered in the ERP</span><span data-l="es">Pedido de WhatsApp capturado en el ERP</span></span><span class="limb-st mono"><span data-l="en">Done</span><span data-l="es">Listo</span></span></li>
           <li class="limb"><span class="sic mono">@</span><span class="limb-txt"><span data-l="en">Supplier invoice checked and sent for approval</span><span data-l="es">Factura de proveedor validada y enviada a aprobación</span></span><span class="limb-st mono"><span data-l="en">Done</span><span data-l="es">Listo</span></span></li>
           <li class="limb"><span class="sic mono">XL</span><span class="limb-txt"><span data-l="en">Collections reminder sent to the customer</span><span data-l="es">Recordatorio de cobranza enviado al cliente</span></span><span class="limb-st mono"><span data-l="en">Done</span><span data-l="es">Listo</span></span></li>
           <li class="limb"><span class="sic mono">OR</span><span class="limb-txt"><span data-l="en">Daily sales report ready at 8:00</span><span data-l="es">Reporte de ventas del día listo a las 8:00</span></span><span class="limb-st mono"><span data-l="en">Done</span><span data-l="es">Listo</span></span></li>
         </ol>
-        <div class="ana-copy">
-          <h3><span data-l="en">Acts</span><span data-l="es">Actúa</span></h3>
-          <p><span data-l="en">Automations built by our team, inside the systems your people already use.</span><span data-l="es">Automatizaciones que construye nuestro equipo, dentro de los sistemas que tu gente ya usa.</span></p>
-        </div>
+        <ol class="steps">
+          <li><span class="mono">01 · <span data-l="en">Map</span><span data-l="es">Mapear</span></span><p><span data-l="en">We pick where AI pays off first.</span><span data-l="es">Elegimos dónde la IA rinde primero.</span></p></li>
+          <li><span class="mono">02 · <span data-l="en">Build</span><span data-l="es">Construir</span></span><p><span data-l="en">Live in 1–5 day sprints, on your real data.</span><span data-l="es">En producción en sprints de 1 a 5 días, con tus datos reales.</span></p></li>
+          <li><span class="mono">03 · <span data-l="en">Hand off</span><span data-l="es">Traspasar</span></span><p><span data-l="en">Yours to run. No new tools for your team.</span><span data-l="es">Tuyo para operar. Sin herramientas nuevas para tu equipo.</span></p></li>
+        </ol>
       </div>
-    </div>
-
-    <!-- Layer 1: the platform -->
-    <div class="layer">
-      <div class="layer-intro stage">
-        <svg class="contours" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true" data-contours="600,690"></svg>
-        <p class="label mono"><span data-l="en">Layer 01 · Platform</span><span data-l="es">Capa 01 · Plataforma</span></p>
-        <h3><span data-l="en">The company brain</span><span data-l="es">El cerebro de la empresa</span></h3>
-        <p><span data-l="en">Your systems, connected into one source of truth that your team and your twin can query.</span><span data-l="es">Tus sistemas, conectados en una sola fuente de verdad que tu equipo y tu mellizo pueden consultar.</span></p>
-        <a class="layer-foot mono" href="#brain"><span data-l="en">Onboard once · always live ↑</span><span data-l="es">Se conecta una vez · siempre al día ↑</span></a>
-      </div>
-      <div class="cells cells-3">
-        <div class="cell">
-          <p class="label mono">01 · <span data-l="en">Connect</span><span data-l="es">Conectar</span></p>
-          <h3><span data-l="en">Plug in your systems</span><span data-l="es">Conecta tus sistemas</span></h3>
-          <p data-l="en">CRM, ERP, WhatsApp, email and Excel. No migration, nothing replaced.</p>
-          <p data-l="es">CRM, ERP, WhatsApp, correo y Excel. Sin migraciones, sin reemplazar nada.</p>
-        </div>
-        <div class="cell">
-          <p class="label mono">02 · <span data-l="en">Unify</span><span data-l="es">Unificar</span></p>
-          <h3><span data-l="en">One source of truth</span><span data-l="es">Una sola fuente de verdad</span></h3>
-          <p data-l="en">Raw data is cleaned into logs and loaded into a single brain of your business.</p>
-          <p data-l="es">Los datos en bruto se ordenan en registros y se cargan en un solo cerebro de tu negocio.</p>
-        </div>
-        <div class="cell">
-          <p class="label mono">03 · <span data-l="en">Ask</span><span data-l="es">Preguntar</span></p>
-          <h3><span data-l="en">Answers you can trust</span><span data-l="es">Respuestas confiables</span></h3>
-          <p data-l="en">Ask about EBITDA, sales or pending orders and see where every number came from.</p>
-          <p data-l="es">Pregunta por el EBITDA, las ventas o los pedidos pendientes y ve de dónde sale cada número.</p>
-        </div>
-      </div>
-    </div>
-
-    <p class="layer-link mono" aria-hidden="true"><span data-l="en">Built on the brain</span><span data-l="es">Construido sobre el cerebro</span></p>
-
-    <!-- Layer 2: implementation -->
-    <div class="layer">
-      <div class="layer-intro t-ink">
-        <p class="label mono"><span data-l="en">Layer 02 · Implementation</span><span data-l="es">Capa 02 · Implementación</span></p>
-        <h3><span data-l="en">Your AI twin, at work</span><span data-l="es">Tu mellizo de IA, trabajando</span></h3>
-        <p><span data-l="en">The same engineers map, build and ship your automations. No hand-offs, no slide decks.</span><span data-l="es">Los mismos ingenieros mapean, construyen y despliegan tus automatizaciones. Sin intermediarios ni presentaciones.</span></p>
-        <span class="layer-foot mono"><span data-l="en">Sprint by sprint</span><span data-l="es">Sprint a sprint</span></span>
-      </div>
-      <div class="cells cells-3">
-        <div class="cell">
-          <p class="label mono">01 · <span data-l="en">Map</span><span data-l="es">Mapear</span></p>
-          <h3><span data-l="en">Find the right work</span><span data-l="es">Encontrar el trabajo correcto</span></h3>
-          <p data-l="en">We sit with your team and pick where AI pays off first.</p>
-          <p data-l="es">Nos sentamos con tu equipo y elegimos dónde la IA rinde primero.</p>
-        </div>
-        <div class="cell">
-          <p class="label mono">02 · <span data-l="en">Build</span><span data-l="es">Construir</span></p>
-          <h3><span data-l="en">Working in days</span><span data-l="es">Funcionando en días</span></h3>
-          <p data-l="en">1–5 day sprints on your real data, inside your systems.</p>
-          <p data-l="es">Sprints de 1 a 5 días con tus datos reales, dentro de tus sistemas.</p>
-        </div>
-        <div class="cell">
-          <p class="label mono">03 · <span data-l="en">Hand off</span><span data-l="es">Traspasar</span></p>
-          <h3><span data-l="en">Yours to run</span><span data-l="es">Tuyo para operar</span></h3>
-          <p data-l="en">We roll it out, train your people, and you own it.</p>
-          <p data-l="es">Lo desplegamos, formamos a tu gente y queda en tus manos.</p>
-        </div>
-      </div>
-    </div>
-    <div class="cells cells-3">
-      <div class="stat"><b>1–5</b><span class="mono"><span data-l="en">Days per sprint</span><span data-l="es">Días por sprint</span></span></div>
-      <div class="stat"><b>0</b><span class="mono"><span data-l="en">New tools for your team</span><span data-l="es">Herramientas nuevas para tu equipo</span></span></div>
-      <div class="stat"><b>100%</b><span class="mono"><span data-l="en">Owned by you</span><span data-l="es">Tuyo</span></span></div>
     </div>
   </section>
 
@@ -726,7 +743,56 @@
 </footer>
 
 <script src="site.js?v=8"></script>
+<script>
+  /* Hero flow: sources -> Mellizo context -> first agent live in days, looping */
+  (function () {
+    var el = document.querySelector("[data-flow]"); if (!el) return;
+    var rows = el.querySelectorAll(".ctx li"), agent = el.querySelector(".agent"), days = el.querySelectorAll(".days i"),
+        dayN = el.querySelector("[data-day]"), next = el.querySelectorAll(".next"), timers = [];
+    function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
+    function show(final) {
+      el.dataset.step = "1";
+      rows.forEach(function (r) { r.classList.add("on"); });
+      agent.classList.add("in", "live"); days.forEach(function (d) { d.classList.add("on"); });
+      dayN.textContent = "5"; next.forEach(function (n) { n.classList.add("in"); });
+    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { show(); return; }
+    function cycle() {
+      timers.forEach(clearTimeout); timers = [];
+      el.dataset.step = "0"; el.classList.remove("run-a", "run-b");
+      rows.forEach(function (r) { r.classList.remove("on"); });
+      agent.classList.remove("in", "live"); days.forEach(function (d) { d.classList.remove("on"); });
+      next.forEach(function (n) { n.classList.remove("in"); }); dayN.textContent = "1";
+      at(700, function () { el.dataset.step = "1"; el.classList.add("run-a"); });
+      rows.forEach(function (r, i) { at(1500 + i * 550, function () { r.classList.add("on"); }); });
+      at(3800, function () { el.classList.remove("run-a"); el.classList.add("run-b"); });
+      at(4500, function () { agent.classList.add("in"); });
+      for (var d = 1; d <= 5; d++) (function (d) { at(4700 + d * 380, function () { dayN.textContent = d; days[d - 1].classList.add("on"); }); })(d);
+      at(6900, function () { agent.classList.add("live"); el.classList.remove("run-b"); });
+      next.forEach(function (n, i) { at(7700 + i * 500, function () { n.classList.add("in"); }); });
+      at(12000, cycle);
+    }
+    var started = false;
+    new IntersectionObserver(function (es) { if (es[0].isIntersecting && !started) { started = true; cycle(); } }, { rootMargin: "0px 0px -20% 0px" }).observe(el);
+  })();
+</script>
 <script src="brain.js?v=1"></script>
-<script src="anatomy.js?v=1"></script>
+<script>
+  /* How we work: the brain fires, then an agent completes a task, one after another */
+  (function () {
+    var brain = document.getElementById("how-brain"), box = document.getElementById("how-agents");
+    if (!brain || !box) return;
+    var limbs = box.querySelectorAll(".limb"), i = 0, t = null;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { limbs.forEach(function (l) { l.classList.add("on"); }); return; }
+    function tick() {
+      brain.classList.remove("fire"); void brain.offsetWidth; brain.classList.add("fire");
+      setTimeout(function () { limbs.forEach(function (l) { l.classList.remove("on"); }); limbs[i++ % limbs.length].classList.add("on"); }, 450);
+    }
+    new IntersectionObserver(function (es) {
+      var vis = es.some(function (e) { return e.isIntersecting; });
+      if (vis && !t) { tick(); t = setInterval(tick, 2200); } else if (!vis && t) { clearInterval(t); t = null; }
+    }).observe(box);
+  })();
+</script>
 </body>
 </html>

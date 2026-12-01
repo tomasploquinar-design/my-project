@@ -5,13 +5,15 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Antonin pour Acteon · Mellizo</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE: cinematic, quiet, inevitable — a keynote opening, not a slideshow. For Acteon's CEO.
-   IDEA: one living matter of light — Acteon's data — that is ingested, mapped, given meaning, and becomes Antonin.
-   PICTURE: ~1,700 particles in 3D on black; they morph: chaos → private server → company map → meaning space → one mind.
+/* GENERATED from _films/template.html + _films/customers/acteon/config*.json — edit those, not this file.
+   VOICE: cinematic, quiet, inevitable — a keynote opening, not a slideshow. For Acteon's leadership.
+   IDEA: one living matter of light — Acteon's data — that is extracted, mapped, given meaning, and becomes Antonin.
+   PICTURE: ~1,700 particles in 3D on black; they morph: chaos → ETL streams → zoom into the server → company map → meaning space → one mind.
    COLOUR and TYPE: Mellizo night palette (#070605, cream #fff6f0, ember #ff6a3d / #ff9157); Geist 200–300 display, Geist Mono labels.
    LAYOUT: full-bleed canvas; title card over it; captions top, chat card bottom, thin progress line. */
 :root{--bg:#070605;--cream:#fff6f0;--cream-2:rgba(255,246,240,.66);--cream-3:rgba(255,246,240,.4);--ember:#ff6a3d;--glow:#ff9157;
@@ -35,6 +37,61 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
 .brands img{height:28px;width:auto;display:block}
 .title h1{margin:0;font-weight:200;letter-spacing:-.05em;line-height:.98;font-size:clamp(44px,7.4vw,108px);max-width:11.5em;text-wrap:balance}
 .title .mono{color:var(--cream-3)}
+
+/* ---------- Booking dialog — same as mellizoai.com (side panel + Cal.com inline), dark palette */
+dialog.book{--surface:#181715;--ink:#f3f0ea;--muted:#a19b90;--line:#2a2825;--bg-2:#161513;--accent:#ff6a3d;--brand:#d4471d;--brand-deep:#9e2f0d;--brand-glow:#ff9157;--on-brand:#fff6f0;--radius:20px;
+  width:min(1120px,calc(100vw - 32px));height:min(860px,calc(100dvh - 32px));max-width:none;max-height:none;margin:auto;padding:0;
+  border:0;border-radius:var(--radius);overflow:hidden;background:var(--surface);color:var(--ink);font-family:var(--sans);
+  box-shadow:0 50px 140px -30px rgba(40,12,0,.6);grid-template-columns:340px 1fr}
+dialog.book[open]{display:grid;animation:book-in .28s cubic-bezier(.2,.8,.2,1)}
+dialog.book::backdrop{background:rgba(7,6,5,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+@keyframes book-in{from{opacity:0;transform:translateY(12px) scale(.985)}}
+@media (prefers-reduced-motion:reduce){dialog.book[open]{animation:none}}
+.book .bmono{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.book .label{display:inline-flex;align-items:center;gap:10px;color:var(--muted);margin:0 0 22px}
+.book .label::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex-shrink:0}
+.book .logo{display:flex;align-items:center;gap:10px;font-weight:500;font-size:17px;letter-spacing:.24em;text-transform:uppercase}
+.book .contours{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.book .contours ellipse{fill:none;stroke:var(--on-brand)}
+.book .focal{animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.book .focal{animation:none}}
+.book-panel{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:32px;padding:30px 30px 26px;color:var(--on-brand);
+  background:radial-gradient(90% 55% at 50% 108%,var(--brand-glow) 0%,transparent 70%),linear-gradient(180deg,var(--brand-deep) 0%,var(--brand) 62%,#e05a29 100%)}
+.book-panel .logo,.book-panel .logo svg{color:var(--on-brand)}
+.book-intro{flex:1}
+.book-panel .label{color:rgba(255,255,255,.78);margin:0 0 16px}
+.book-panel .label::before{background:#fff}
+.book-title{margin:0;font-size:34px;font-weight:400;letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
+.book-sub{margin:14px 0 0;font-size:15px;line-height:1.5;color:rgba(255,255,255,.82)}
+.book-points{list-style:none;margin:30px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.22)}
+.book-points li{display:flex;gap:14px;align-items:baseline;padding:13px 0;font-size:15px;border-bottom:1px solid rgba(255,255,255,.22)}
+.book-points .bmono{font-size:11px;color:rgba(255,255,255,.6)}
+.book-foot{margin:0;font-size:11px;color:rgba(255,255,255,.7)}
+.book-main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.book-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 16px 14px 24px;border-bottom:1px solid var(--line)}
+.book-bar .label{margin:0}
+.book-close{flex-shrink:0;width:38px;height:38px;display:grid;place-items:center;cursor:pointer;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);transition:border-color .15s,background .15s}
+.book-close:hover{border-color:var(--ink);background:var(--bg-2)}
+.book-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.book-body{position:relative;flex:1;min-height:0;background:var(--surface);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.book-loading{position:absolute;inset:0;margin:0;display:grid;place-content:center;gap:14px;justify-items:center;color:var(--muted)}
+.book-loading a{display:none;color:var(--brand-glow);text-decoration:none;border:1px solid rgba(255,145,87,.45);border-radius:999px;padding:9px 16px}
+.book-loading a:hover{background:rgba(255,145,87,.1)}
+dialog.book.is-slow .book-loading a{display:inline-block}
+dialog.book.is-loaded .book-loading{display:none}
+.book-cal{position:relative;min-height:100%;padding:8px 4px}
+@media (max-width:860px){
+  dialog.book{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .book-panel{gap:0;padding:18px 20px 20px}
+  .book-panel .logo,.book-sub,.book-points,.book-foot{display:none}
+  .book-panel .label{margin-bottom:8px}
+  .book-title{font-size:24px;padding-right:48px}
+  .book-bar{position:absolute;top:12px;right:12px;padding:0;border:0}
+  .book-bar .label{display:none}
+  .book-close{border-color:rgba(255,255,255,.45);color:#fff}
+  .book-close:hover{background:rgba(255,255,255,.12);border-color:#fff}}
+@media (max-width:640px){dialog.book{width:100vw;height:100dvh;border-radius:0}}
 
 /* film overlay */
 .film{position:fixed;inset:0;pointer-events:none}
@@ -189,14 +246,17 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
 <main class="title" id="title">
   <div class="brands">
     <span class="wm"><svg width="26" height="26" viewBox="0 0 22 22" aria-hidden="true"><circle cx="8" cy="11" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="14" cy="11" r="6.6" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="1.4"/></svg>Mellizo</span>
+    
     <span class="x" aria-hidden="true">×</span>
     <img src="acteon-logo-dark.png" alt="Acteon" width="156" height="28">
+    
   </div>
-  <h1 id="h1">Et si Acteon savait tout ce qu’Acteon sait&nbsp;?</h1>
+  <h1 id="h1">Et si Acteon savait tout ce qu’Acteon sait ?</h1>
   <button type="button" class="play" id="start" aria-label="Lancer le film" title="Lancer le film"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5l15 8.5-15 8.5z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></button>
+  <span class="mono" id="hint"></span>
 </main>
 
-<section class="film" id="film" hidden aria-label="Film : comment fonctionne Antonin">
+<section class="film" id="film" hidden aria-label="Film : comment fonctionne Antonin">
   <div id="labels" aria-hidden="true"></div>
   <svg id="beams" aria-hidden="true"></svg>
   <div class="ilog" id="ilog" aria-hidden="true"></div>
@@ -207,7 +267,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
     <div class="think mono" id="think"></div>
     <div class="ca" id="a"></div>
     <div class="chips" id="chips"></div>
-    <div class="meta mono" id="meta">Antonin · 4 sources croisées · 3 mémoires · réponse en 6 s</div>
+    <div class="meta mono" id="meta">Antonin · 4 sources croisées · 3 mémoires · réponse en 6 s</div>
   </div>
   <div class="ctrls">
     <button type="button" class="ctrl" id="rew" aria-label="Revenir en arrière" title="Revenir en arrière"><svg width="16" height="14" viewBox="0 0 26 24" fill="currentColor" aria-hidden="true"><rect x="2.5" y="5" width="2.5" height="14" rx="1"/><path d="M23 5l-9 7 9 7z"/><path d="M14 5l-9 7 9 7z"/></svg></button>
@@ -220,8 +280,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
 <section class="end" id="end" hidden aria-labelledby="end-h">
   <div class="brands">
     <span class="wm"><svg width="26" height="26" viewBox="0 0 22 22" aria-hidden="true"><circle cx="8" cy="11" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="14" cy="11" r="6.6" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="1.4"/></svg>Mellizo</span>
+    
     <span class="x" aria-hidden="true">×</span>
     <img src="acteon-logo-dark.png" alt="Acteon" width="156" height="28">
+    
   </div>
   <h2 id="end-h">Un Acteon qui sait tout ce qu’Acteon sait.</h2>
   <div class="acts">
@@ -235,69 +297,31 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
   const $ = id => document.getElementById(id);
   const I_PAUSE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>', I_PLAY = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>';
   const N = " ";
-  // ---------- Langues : FR (défaut) / EN, ou ?lang=en dans l'URL
-  const TX = {
-    fr: {
-      title: "Antonin pour Acteon · Mellizo", h1: "Et si Acteon savait tout ce qu’Acteon sait" + N + "?", play: "Lancer le film", film: "Film : comment fonctionne Antonin",
-      cap: [["Aujourd’hui", "Le savoir d’Acteon est partout. Et nulle part.", "Outlook, Teams, SharePoint, Excel, Salesforce, l’ERP, la qualité" + N + ": des systèmes qui ne se parlent pas."],
-        ["01 · Extraire", "On se connecte à tous vos systèmes.", "Microsoft 365, Salesforce, ERP, qualité. En lecture seule."],
-        ["02 · Transformer", "Vos données sont nettoyées, organisées et sécurisées.", ""],
-        ["03 · Charger", "Puis chargées sur un serveur privé qui vous appartient.", ""],
-        ["04 · Carte de l’entreprise", "Dans votre serveur, tout est relié" + N + ": équipes, personnes, dossiers.", "Qui fait quoi, avec qui, et sur quel sujet."],
-        ["05 · Carte des sens", "Chaque information est rangée par son sens.", "Une même idée, dans n’importe quelle langue, au même endroit."],
-        ["06 · Antonin", "Tout converge en un seul esprit.", "La mémoire complète d’Acteon, prête à servir."],
-        ["Avec Antonin", "Posez-lui n’importe quelle question.", ""]],
-      src: [["Outlook · Achats", "«" + N + "Livraison des capteurs décalée au 20" + N + "déc." + N + "»"], ["Réunion Teams", "Revue qualité · 21" + N + "nov. · 48" + N + "min"], ["ERP", "Commande 4471 · 40" + N + "× X-Mind · Ibérie"], ["Salesforce", "Distributeur Ibérie · 2 relances"], ["Qualité · QMS", "CAPA-058 · circuit fournisseur · ouverte"], ["SharePoint", "Notice IFU v3.2 · espagnol"], ["Excel", "Budget T4 · Imagerie Europe"], ["Outlook · Ventes", "«" + N + "Seguimos sin confirmación escrita…" + N + "»"], ["Réglementaire", "Dossier MDR · recertification 2027"], ["Chat Teams", "«" + N + "Qui valide le second fournisseur" + N + "?" + N + "»"]],
-      sys: ["Outlook", "Teams", "SharePoint", "Excel", "Salesforce", "ERP", "Qualité"],
-      hdr: ["1 · Extraire", "2 · Transformer", "3 · Charger"], prism: "Nettoyées · Organisées · Sécurisées",
-      server: "Serveur privé d’Acteon", chipsS: ["En Europe", "Isolé", "Propriété d’Acteon"], cube: "Serveur privé · Union européenne",
-      nodes: ["Distributeurs", "Ventes", "Service client", "Production", "Finance", "Achats", "Fournisseurs", "Qualité", "Réglementaire"],
-      cl: ["Retards fournisseurs", "Engagements clients", "Non-conformités", "Prix & concurrence", "Réglementation", "Budget & finances", "Notices & formation"],
-      teams: ["Direction", "Ventes", "Achats", "Production", "Qualité", "R&D", "Réglementaire", "Finance", "Service client"],
-      topics: ["Fournisseur capteurs", "Commande 4471", "CAPA-058", "Second fournisseur", "Budget T4", "Imagerie Europe", "Distributeur Ibérie", "X-Mind", "Recertification 2027", "Notice IFU", "Revue qualité"],
-      same: ["Retard des capteurs", "1 seule idée · 3 langues"],
-      who: "Direction générale", q: "Pourquoi l’Imagerie Europe est-elle en retard sur le budget au T4" + N + "?",
-      ans: ("Un fournisseur de capteurs a décalé ses livraisons au 20" + N + "décembre [1] : 40 unités X-Mind sont bloquées, surtout en Ibérie [4]. " +
-        "Le second fournisseur attend la clôture de la CAPA-058 [3], qui n’a toujours pas de responsable [2]. Je vous propose d’en prioriser la qualification cette semaine.").replace(" :", N + ":"),
-      chips: ["E-mail Achats · 14 nov.", "Réunion Teams · 21 nov.", "Graphe · CAPA-058", "ERP · requête SQL"],
-      snips: [["Vecteurs · e-mail Achats", "«" + N + "Livraison des capteurs décalée au 20" + N + "déc." + N + "»"], ["Vecteurs · réunion Teams", "«" + N + "Pour le PCB, il faut un responsable." + N + "»"], ["Graphe · liens", "Fournisseur capteurs → Commande 4471 → CAPA-058"], ["Base SQL · ERP", "40 unités bloquées · Ibérie 26 · DACH 14", "statut = 'attente composants'"]],
-      think: ["Comprendre la question · imagerie, retard, T4", "Chercher par le sens · e-mails et réunions", "Suivre les liens · fournisseur → commande → CAPA", "Vérifier les chiffres · requête SQL sur l’ERP", "Rédiger la réponse, sources à l’appui"],
-      meta: "Antonin · 4 sources croisées · 3 mémoires · réponse en 6 s",
-      rew: "Revenir en arrière", pause: "Pause", resume: "Lecture", skip: "Passer à la fin",
-      end: "Un Acteon qui sait tout ce qu’Acteon sait.", cta: "Construisons ensemble", replay: "Revoir le film", langL: "Langue"
-    },
-    en: {
-      title: "Antonin for Acteon · Mellizo", h1: "What if Acteon knew everything Acteon knows?", play: "Play the film", film: "Film: how Antonin works",
-      cap: [["Today", "Acteon’s knowledge is everywhere. And nowhere.", "Outlook, Teams, SharePoint, Excel, Salesforce, the ERP, quality: systems that don’t talk to each other."],
-        ["01 · Extract", "We connect to all your systems.", "Microsoft 365, Salesforce, ERP, quality. Read-only."],
-        ["02 · Transform", "Your data is cleaned, organised and secured.", ""],
-        ["03 · Load", "Then loaded onto a private server that you own.", ""],
-        ["04 · Company map", "Inside your server, everything is connected: teams, people, projects.", "Who does what, with whom, on which topic."],
-        ["05 · Meaning map", "Every piece of information is filed by its meaning.", "The same idea, in any language, in the same place."],
-        ["06 · Antonin", "Everything converges into a single mind.", "Acteon’s complete memory, ready to serve."],
-        ["With Antonin", "Ask him anything.", ""]],
-      src: [["Outlook · Purchasing", "“Sensor delivery pushed back to Dec." + N + "20”"], ["Teams meeting", "Quality review · Nov." + N + "21 · 48" + N + "min"], ["ERP", "Order 4471 · 40" + N + "× X-Mind · Iberia"], ["Salesforce", "Iberia distributor · 2 follow-ups"], ["Quality · QMS", "CAPA-058 · supplier process · open"], ["SharePoint", "IFU v3.2 · Spanish"], ["Excel", "Q4 budget · Imaging Europe"], ["Outlook · Sales", "“Seguimos sin confirmación escrita…”"], ["Regulatory", "MDR file · 2027 recertification"], ["Teams chat", "“Who signs off on the second supplier?”"]],
-      sys: ["Outlook", "Teams", "SharePoint", "Excel", "Salesforce", "ERP", "Quality"],
-      hdr: ["1 · Extract", "2 · Transform", "3 · Load"], prism: "Cleaned · Organised · Secured",
-      server: "Acteon’s private server", chipsS: ["In Europe", "Isolated", "Owned by Acteon"], cube: "Private server · European Union",
-      nodes: ["Distributors", "Sales", "Customer service", "Production", "Finance", "Purchasing", "Suppliers", "Quality", "Regulatory"],
-      cl: ["Supplier delays", "Customer commitments", "Non-conformities", "Pricing & competition", "Regulatory", "Budget & finance", "Manuals & training"],
-      teams: ["Leadership", "Sales", "Purchasing", "Production", "Quality", "R&D", "Regulatory", "Finance", "Customer service"],
-      topics: ["Sensor supplier", "Order 4471", "CAPA-058", "Second supplier", "Q4 budget", "Imaging Europe", "Iberia distributor", "X-Mind", "2027 recertification", "IFU leaflet", "Quality review"],
-      same: ["Sensor delays", "1 idea · 3 languages"],
-      who: "Executive team", q: "Why is Imaging Europe behind budget in Q4?",
-      ans: "A sensor supplier pushed its deliveries back to December" + N + "20 [1]: 40 X-Mind units are on hold, mostly in Iberia [4]. " +
-        "The second supplier is waiting for CAPA-058 to close [3], and it still has no owner [2]. I suggest prioritizing its qualification this week.",
-      chips: ["Purchasing email · Nov. 14", "Teams meeting · Nov. 21", "Graph · CAPA-058", "ERP · SQL query"],
-      snips: [["Vectors · Purchasing email", "“Sensor delivery pushed back to Dec." + N + "20”"], ["Vectors · Teams meeting", "“The PCB needs an owner.”"], ["Graph · links", "Sensor supplier → Order 4471 → CAPA-058"], ["SQL database · ERP", "40 units on hold · Iberia 26 · DACH 14", "status = 'awaiting components'"]],
-      think: ["Understanding the question · imaging, delay, Q4", "Searching by meaning · emails and meetings", "Following the links · supplier → order → CAPA", "Checking the numbers · SQL query on the ERP", "Drafting the answer, with sources"],
-      meta: "Antonin · 4 sources cross-checked · 3 memories · answered in 6 s",
-      rew: "Go back", pause: "Pause", resume: "Play", skip: "Skip to the end",
-      end: "An Acteon that knows everything Acteon knows.", cta: "Let’s build it together", replay: "Watch again", langL: "Language"
-    }
-  };
-  let LANG = "fr";
-  try { const q0 = new URLSearchParams(location.search).get("lang"); if (q0 === "en" || q0 === "fr") LANG = q0; } catch (e) {}
+  // ---------- Languages: one config per language (customers/<slug>/config*.json), switched in the page.
+  // ?lang=xx picks one; otherwise the default, or the visitor's browser language when "detectLanguage" is on.
+  const CFG = {"default": "fr", "detect": false, "langs": {"fr": {"slug": "acteon", "lang": "fr", "company": "Acteon", "twin": "Antonin", "pageTitle": "Antonin pour Acteon · Mellizo", "logo": {"file": "acteon-logo-dark.png", "alt": "Acteon", "width": 156, "height": 28}, "headline": "Et si Acteon savait tout ce qu’Acteon sait ?", "endHeadline": "Un Acteon qui sait tout ce qu’Acteon sait.", "cta": {"label": "Construisons ensemble", "href": "https://calendar.app.google/qrS2Bo4DB6YDSV469"}, "ui": {"play": "Lancer le film", "filmLabel": "Film : comment fonctionne Antonin", "rewind": "Revenir en arrière", "pause": "Pause", "resume": "Lecture", "skip": "Passer à la fin", "replay": "Revoir le film", "language": "Langue"}, "systems": [{"name": "Outlook", "weight": 3}, {"name": "Teams", "weight": 2}, {"name": "SharePoint", "weight": 2}, {"name": "Excel", "weight": 1}, {"name": "Salesforce", "weight": 1.4}, {"name": "ERP", "weight": 1.2}, {"name": "Qualité", "weight": 1}], "sources": [{"label": "Outlook · Achats", "text": "« Livraison des capteurs décalée au 20 déc. »", "system": "Outlook"}, {"label": "Réunion Teams", "text": "Revue qualité · 21 nov. · 48 min", "system": "Teams"}, {"label": "ERP", "text": "Commande 4471 · 40 × X-Mind · Ibérie", "system": "ERP"}, {"label": "Salesforce", "text": "Distributeur Ibérie · 2 relances", "system": "Salesforce"}, {"label": "Qualité · QMS", "text": "CAPA-058 · circuit fournisseur · ouverte", "system": "Qualité"}, {"label": "SharePoint", "text": "Notice IFU v3.2 · espagnol", "system": "SharePoint"}, {"label": "Excel", "text": "Budget T4 · Imagerie Europe", "system": "Excel"}, {"label": "Outlook · Ventes", "text": "« Seguimos sin confirmación escrita… »", "system": "Outlook"}, {"label": "Réglementaire", "text": "Dossier MDR · recertification 2027", "system": "SharePoint"}, {"label": "Chat Teams", "text": "« Qui valide le second fournisseur ? »", "system": "Teams"}], "etl": {"headers": ["1 · Extraire", "2 · Transformer", "3 · Charger"], "prism": "Nettoyées · Organisées · Sécurisées", "server": "Serveur privé d’Acteon", "cube": "Serveur privé · Union européenne", "serverTags": ["En Europe", "Isolé", "Propriété d’Acteon"]}, "map": {"teams": ["Direction", "Ventes", "Achats", "Production", "Qualité", "R&D", "Réglementaire", "Finance", "Service client"], "people": ["Marc D.", "Inès L.", "Pablo G.", "Claire M.", "Hugo B.", "Sami K.", "Léa P.", "Julien R.", "Nora T.", "Yanis F.", "Emma C.", "Sophie V.", "Thomas A.", "Lucas H.", "Maëlle S."], "topics": ["Fournisseur capteurs", "Commande 4471", "CAPA-058", "Second fournisseur", "Budget T4", "Imagerie Europe", "Distributeur Ibérie", "X-Mind", "Recertification 2027", "Notice IFU", "Revue qualité"]}, "meaning": {"clusters": ["Retards fournisseurs", "Engagements clients", "Non-conformités", "Prix & concurrence", "Réglementation", "Budget & finances", "Notices & formation"], "phrases": [["FR", "« Les capteurs arrivent en retard »"], ["EN", "« Sensor delivery is delayed »"], ["ES", "« Retraso en los sensores »"]], "same": "Retard des capteurs", "sameNote": "1 seule idée · 3 langues"}, "scenes": {"intro": {"kicker": "Aujourd’hui", "line": "Le savoir d’Acteon est partout. Et nulle part.", "sub": "Outlook, Teams, SharePoint, Excel, Salesforce, l’ERP, la qualité : des systèmes qui ne se parlent pas."}, "extract": {"kicker": "01 · Extraire", "line": "On se connecte à tous vos systèmes.", "sub": "Microsoft 365, Salesforce, ERP, qualité. En lecture seule."}, "transform": {"kicker": "02 · Transformer", "line": "Vos données sont nettoyées, organisées et sécurisées.", "sub": ""}, "load": {"kicker": "03 · Charger", "line": "Puis chargées sur un serveur privé qui vous appartient.", "sub": ""}, "map": {"kicker": "04 · Carte de l’entreprise", "line": "Dans votre serveur, tout est relié : équipes, personnes, dossiers.", "sub": "Qui fait quoi, avec qui, et sur quel sujet."}, "meaning": {"kicker": "05 · Carte des sens", "line": "Chaque information est rangée par son sens.", "sub": "Une même idée, dans n’importe quelle langue, au même endroit."}, "twin": {"kicker": "06 · Antonin", "line": "Tout converge en un seul esprit.", "sub": "La mémoire complète d’Acteon, prête à servir."}, "ask": {"kicker": "Avec Antonin", "line": "Posez-lui n’importe quelle question.", "sub": ""}}, "ask": {"persona": "Direction générale", "question": "Pourquoi l’Imagerie Europe est-elle en retard sur le budget au T4 ?", "thinking": ["Comprendre la question · imagerie, retard, T4", "Chercher par le sens · e-mails et réunions", "Suivre les liens · fournisseur → commande → CAPA", "Vérifier les chiffres · requête SQL sur l’ERP", "Rédiger la réponse, sources à l’appui"], "snippets": [{"label": "Vecteurs · e-mail Achats", "text": "« Livraison des capteurs décalée au 20 déc. »"}, {"label": "Vecteurs · réunion Teams", "text": "« Pour le PCB, il faut un responsable. »"}, {"label": "Graphe · liens", "text": "Fournisseur capteurs → Commande 4471 → CAPA-058"}, {"label": "Base SQL · ERP", "text": "40 unités bloquées · Ibérie 26 · DACH 14", "code": "statut = 'attente composants'"}], "answer": "Un fournisseur de capteurs a décalé ses livraisons au 20 décembre [1] : 40 unités X-Mind sont bloquées, surtout en Ibérie [4]. Le second fournisseur attend la clôture de la CAPA-058 [3], qui n’a toujours pas de responsable [2]. Je vous propose d’en prioriser la qualification cette semaine.", "citations": ["E-mail Achats · 14 nov.", "Réunion Teams · 21 nov.", "Graphe · CAPA-058", "ERP · requête SQL"], "meta": "Antonin · 4 sources croisées · 3 mémoires · réponse en 6 s"}}, "en": {"slug": "acteon", "lang": "en", "company": "Acteon", "twin": "Antonin", "pageTitle": "Antonin for Acteon · Mellizo", "logo": {"file": "acteon-logo-dark.png", "alt": "Acteon", "width": 156, "height": 28}, "headline": "What if Acteon knew everything Acteon knows?", "endHeadline": "An Acteon that knows everything Acteon knows.", "cta": {"label": "Let’s build it together", "href": "https://calendar.app.google/qrS2Bo4DB6YDSV469"}, "ui": {"play": "Play the film", "filmLabel": "Film: how Antonin works", "rewind": "Go back", "pause": "Pause", "resume": "Play", "skip": "Skip to the end", "replay": "Watch again", "language": "Language"}, "systems": [{"name": "Outlook", "weight": 3}, {"name": "Teams", "weight": 2}, {"name": "SharePoint", "weight": 2}, {"name": "Excel", "weight": 1}, {"name": "Salesforce", "weight": 1.4}, {"name": "ERP", "weight": 1.2}, {"name": "Quality", "weight": 1}], "sources": [{"label": "Outlook · Purchasing", "text": "“Sensor delivery pushed back to Dec. 20”", "system": "Outlook"}, {"label": "Teams meeting", "text": "Quality review · Nov. 21 · 48 min", "system": "Teams"}, {"label": "ERP", "text": "Order 4471 · 40 × X-Mind · Iberia", "system": "ERP"}, {"label": "Salesforce", "text": "Iberia distributor · 2 follow-ups", "system": "Salesforce"}, {"label": "Quality · QMS", "text": "CAPA-058 · supplier process · open", "system": "Quality"}, {"label": "SharePoint", "text": "IFU v3.2 · Spanish", "system": "SharePoint"}, {"label": "Excel", "text": "Q4 budget · Imaging Europe", "system": "Excel"}, {"label": "Outlook · Sales", "text": "“Seguimos sin confirmación escrita…”", "system": "Outlook"}, {"label": "Regulatory", "text": "MDR file · 2027 recertification", "system": "SharePoint"}, {"label": "Teams chat", "text": "“Who signs off on the second supplier?”", "system": "Teams"}], "etl": {"headers": ["1 · Extract", "2 · Transform", "3 · Load"], "prism": "Cleaned · Organised · Secured", "server": "Acteon’s private server", "cube": "Private server · European Union", "serverTags": ["In Europe", "Isolated", "Owned by Acteon"]}, "map": {"teams": ["Leadership", "Sales", "Purchasing", "Production", "Quality", "R&D", "Regulatory", "Finance", "Customer service"], "people": ["Marc D.", "Inès L.", "Pablo G.", "Claire M.", "Hugo B.", "Sami K.", "Léa P.", "Julien R.", "Nora T.", "Yanis F.", "Emma C.", "Sophie V.", "Thomas A.", "Lucas H.", "Maëlle S."], "topics": ["Sensor supplier", "Order 4471", "CAPA-058", "Second supplier", "Q4 budget", "Imaging Europe", "Iberia distributor", "X-Mind", "2027 recertification", "IFU leaflet", "Quality review"]}, "meaning": {"clusters": ["Supplier delays", "Customer commitments", "Non-conformities", "Pricing & competition", "Regulatory", "Budget & finance", "Manuals & training"], "phrases": [["FR", "« Les capteurs arrivent en retard »"], ["EN", "« Sensor delivery is delayed »"], ["ES", "« Retraso en los sensores »"]], "same": "Sensor delays", "sameNote": "1 idea · 3 languages"}, "scenes": {"intro": {"kicker": "Today", "line": "Acteon’s knowledge is everywhere. And nowhere.", "sub": "Outlook, Teams, SharePoint, Excel, Salesforce, the ERP, quality: systems that don’t talk to each other."}, "extract": {"kicker": "01 · Extract", "line": "We connect to all your systems.", "sub": "Microsoft 365, Salesforce, ERP, quality. Read-only."}, "transform": {"kicker": "02 · Transform", "line": "Your data is cleaned, organised and secured.", "sub": ""}, "load": {"kicker": "03 · Load", "line": "Then loaded onto a private server that you own.", "sub": ""}, "map": {"kicker": "04 · Company map", "line": "Inside your server, everything is connected: teams, people, projects.", "sub": "Who does what, with whom, on which topic."}, "meaning": {"kicker": "05 · Meaning map", "line": "Every piece of information is filed by its meaning.", "sub": "The same idea, in any language, in the same place."}, "twin": {"kicker": "06 · Antonin", "line": "Everything converges into a single mind.", "sub": "Acteon’s complete memory, ready to serve."}, "ask": {"kicker": "With Antonin", "line": "Ask him anything.", "sub": ""}}, "ask": {"persona": "Executive team", "question": "Why is Imaging Europe behind budget in Q4?", "thinking": ["Understanding the question · imaging, delay, Q4", "Searching by meaning · emails and meetings", "Following the links · supplier → order → CAPA", "Checking the numbers · SQL query on the ERP", "Drafting the answer, with sources"], "snippets": [{"label": "Vectors · Purchasing email", "text": "“Sensor delivery pushed back to Dec. 20”"}, {"label": "Vectors · Teams meeting", "text": "“The PCB needs an owner.”"}, {"label": "Graph · links", "text": "Sensor supplier → Order 4471 → CAPA-058"}, {"label": "SQL database · ERP", "text": "40 units on hold · Iberia 26 · DACH 14", "code": "status = 'awaiting components'"}], "answer": "A sensor supplier pushed its deliveries back to December 20 [1]: 40 X-Mind units are on hold, mostly in Iberia [4]. The second supplier is waiting for CAPA-058 to close [3], and it still has no owner [2]. I suggest prioritizing its qualification this week.", "citations": ["Purchasing email · Nov. 14", "Teams meeting · Nov. 21", "Graph · CAPA-058", "ERP · SQL query"], "meta": "Antonin · 4 sources cross-checked · 3 memories · answered in 6 s"}}}};
+  const SCENE_KEYS = ["intro", "extract", "transform", "load", "map", "meaning", "twin", "ask"];
+  const toTX = c => ({
+    title: c.pageTitle, h1: c.headline, play: c.ui.play, hint: c.ui.hint || "", film: c.ui.filmLabel,
+    cap: SCENE_KEYS.map(k => [c.scenes[k].kicker, c.scenes[k].line, c.scenes[k].sub || ""]),
+    src: c.sources.map(x => [x.label, x.text]), sys: c.systems.map(x => x.name),
+    hdr: c.etl.headers, prism: c.etl.prism, server: c.etl.server, cube: c.etl.cube || c.etl.server, chipsS: c.etl.serverTags,
+    cl: c.meaning.clusters, phr: c.meaning.phrases, same: [c.meaning.same, c.meaning.sameNote],
+    teams: c.map.teams, people: c.map.people, topics: c.map.topics, twin: c.twin,
+    who: c.ask.persona, q: c.ask.question, ans: c.ask.answer, chips: c.ask.citations,
+    snips: c.ask.snippets.map(x => [x.label, x.text, x.code]), think: c.ask.thinking, meta: c.ask.meta,
+    rew: c.ui.rewind, pause: c.ui.pause, resume: c.ui.resume, skip: c.ui.skip,
+    end: c.endHeadline, cta: c.cta.label, replay: c.ui.replay, langL: c.ui.language || "Language", booking: c.booking
+  });
+  const TX = {};
+  Object.keys(CFG.langs).forEach(l => { TX[l] = toTX(CFG.langs[l]); });
+  const C = CFG.langs[CFG.default];  // layout (systems, which source belongs to which system) comes from the default language
+  let LANG = CFG.default;
+  try {
+    const q0 = new URLSearchParams(location.search).get("lang");
+    if (q0 && TX[q0]) LANG = q0;
+    else if (CFG.detect) { const nl = (navigator.language || "").slice(0, 2).toLowerCase(); if (TX[nl]) LANG = nl; }
+  } catch (e) {}
   const L = k => TX[LANG][k];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const cv = $("cv"), ctx = cv.getContext("2d");
@@ -334,18 +358,19 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
   // formations
   // ---------- Carte de l'entreprise (façon Obsidian) : équipes, personnes, dossiers
   // équipes 0-8 · personnes 9-23 · dossiers 24-34
-  const PEOPLE = [["Marc D.", 0], ["Inès L.", 1], ["Pablo G.", 1], ["Claire M.", 2], ["Hugo B.", 2], ["Sami K.", 3], ["Léa P.", 3], ["Julien R.", 4], ["Nora T.", 4], ["Yanis F.", 5], ["Emma C.", 5], ["Sophie V.", 6], ["Thomas A.", 7], ["Lucas H.", 8], ["Maëlle S.", 8]];
+  // map.people[j] belongs to team PEOPLE[j][1]; the hot path is topic 0 → person 3 → topics 1 → 2 → 3
+  const PEOPLE = [0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 7, 8, 8].map((t, j) => [j, t]);
   const NT = [...Array(9).fill(0), ...Array(PEOPLE.length).fill(1), ...Array(11).fill(2)]; // 0 équipe · 1 personne · 2 dossier
-  const PP = n => 9 + PEOPLE.findIndex(q => q[0] === n), KK = k => 24 + k;
+  const PP = j => 9 + j, KK = k => 24 + k;
   const EDGES = [];
   PEOPLE.forEach((q, j) => EDGES.push([9 + j, q[1]]));
   [[0, 7], [0, 1], [1, 8], [2, 3], [3, 4], [4, 6], [5, 3], [5, 6], [7, 2], [0, 4]].forEach(e => EDGES.push(e));
-  const HOTE = [[KK(0), PP("Claire M.")], [PP("Claire M."), KK(1)], [KK(1), KK(2)], [KK(2), KK(3)]];
+  const HOTE = [[KK(0), PP(3)], [PP(3), KK(1)], [KK(1), KK(2)], [KK(2), KK(3)]];
   HOTE.forEach(e => EDGES.push(e));
-  [[KK(0), PP("Hugo B.")], [KK(0), 2], [KK(1), PP("Pablo G.")], [KK(1), PP("Sami K.")], [KK(1), KK(6)], [KK(1), KK(7)], [KK(2), PP("Julien R.")], [KK(2), PP("Nora T.")],
-   [KK(3), PP("Hugo B.")], [KK(4), PP("Thomas A.")], [KK(4), PP("Marc D.")], [KK(4), KK(5)], [KK(5), PP("Inès L.")], [KK(5), KK(7)], [KK(6), PP("Pablo G.")], [KK(6), PP("Lucas H.")],
-   [KK(7), PP("Emma C.")], [KK(7), PP("Léa P.")], [KK(8), PP("Sophie V.")], [KK(8), PP("Yanis F.")], [KK(8), KK(9)], [KK(9), PP("Maëlle S.")], [KK(9), PP("Sophie V.")],
-   [KK(10), PP("Julien R.")], [KK(10), PP("Nora T.")], [KK(10), PP("Léa P.")], [KK(10), PP("Inès L.")]].forEach(e => EDGES.push(e));
+  [[KK(0), PP(4)], [KK(0), 2], [KK(1), PP(2)], [KK(1), PP(5)], [KK(1), KK(6)], [KK(1), KK(7)], [KK(2), PP(7)], [KK(2), PP(8)],
+   [KK(3), PP(4)], [KK(4), PP(12)], [KK(4), PP(0)], [KK(4), KK(5)], [KK(5), PP(1)], [KK(5), KK(7)], [KK(6), PP(2)], [KK(6), PP(13)],
+   [KK(7), PP(10)], [KK(7), PP(6)], [KK(8), PP(11)], [KK(8), PP(9)], [KK(8), KK(9)], [KK(9), PP(14)], [KK(9), PP(11)],
+   [KK(10), PP(7)], [KK(10), PP(8)], [KK(10), PP(6)], [KK(10), PP(1)]].forEach(e => EDGES.push(e));
   const HOT = new Set(HOTE.map(h => EDGES.findIndex(e => e[0] === h[0] && e[1] === h[1])));
   const HOTN = new Set(HOTE.flat());
   // mise en page par forces (calculée une fois, déterministe)
@@ -448,7 +473,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
     P.forEach((p, i) => { const y = 1 - (i / (n - 1)) * 2, r = Math.sqrt(1 - y * y), th = ga * i, f = .9 + rnd() * .14; p.lx = Math.cos(th) * r * f; p.ly = y * f; p.lz = Math.sin(th) * r * f; p.e = -1; });
     mode = "sphere"; wob = 1.2; trail = .4; yawSpeed = 3.2; pitchT = .2; cyT = .56; yawGoal = null;
   }
-  // move Antonin as one body: same particles, same shape, smoothly scaled and lifted
+  // move the twin as one body: same particles, same shape, smoothly scaled and lifted
   function moveSphere(R, y0) { sphereRT = R; sphereYT = y0; sphereRigid = true; }
   setChaos(true);
 
@@ -456,31 +481,22 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
   const LB = $("labels");
   const mk = (t, cls) => { const s = document.createElement("span"); s.className = "lb " + cls; s.textContent = t; LB.appendChild(s); return s; };
   const SRC = [
-    ["Outlook · Achats", "«" + N + "Livraison des capteurs décalée au 20" + N + "déc." + N + "»", -540, -170, 40],
-    ["Réunion Teams", "Revue qualité · 21" + N + "nov. · 48" + N + "min", -200, -195, -80],
-    ["ERP", "Commande 4471 · 40" + N + "× X-Mind · Ibérie", 200, -185, 60],
-    ["Salesforce", "Distributeur Ibérie · 2 relances", 545, -160, -40],
-    ["Qualité · QMS", "CAPA-058 · circuit fournisseur · ouverte", -600, 55, -60],
-    ["SharePoint", "Notice IFU v3.2 · espagnol", -290, 125, 80],
-    ["Excel", "Budget T4 · Imagerie Europe", 300, 115, -80],
-    ["Outlook · Ventes", "«" + N + "Seguimos sin confirmación escrita…" + N + "»", 610, 40, 40],
-    ["Réglementaire", "Dossier MDR · recertification 2027", -170, 255, -20],
-    ["Chat Teams", "«" + N + "Qui valide le second fournisseur" + N + "?" + N + "»", 240, 258, 30]
-  ].map(([k, t, x, y, z]) => {
+    [-540, -170, 40], [-200, -195, -80], [200, -185, 60], [545, -160, -40], [-600, 55, -60],
+    [-290, 125, 80], [300, 115, -80], [610, 40, 40], [-170, 255, -20], [240, 258, 30]
+  ].map(([x, y, z]) => {
     const el = document.createElement("div"); el.className = "src";
-    el.innerHTML = "<b></b><span></span>"; el.firstChild.textContent = k; el.lastChild.textContent = t;
+    el.innerHTML = "<b></b><span></span>";
     LB.appendChild(el);
-    return { el, k, ax: x, ay: y, az: z, show: -1, go: -1 };
+    return { el, ax: x, ay: y, az: z, show: -1, go: -1 };
   });
-  const nodeL = [];
   const clL = CL.map(() => mk("", "cl"));
-  const cubeL = mk("Serveur privé · Union européenne", "cube");
-  const phr = [["FR", "«" + N + "Les capteurs arrivent en retard" + N + "»"], ["EN", "«" + N + "Sensor delivery is delayed" + N + "»"], ["ES", "«" + N + "Retraso en los sensores" + N + "»"]].map(([l, t]) => {
-    const e = mk("", "phr"); const i = document.createElement("i"); i.textContent = l; e.appendChild(i); e.appendChild(document.createTextNode(t)); return e;
+  const cubeL = mk("", "cube");
+  const phr = [0, 1, 2].map(() => {
+    const e = mk("", "phr"); e.appendChild(document.createElement("i")); e.appendChild(document.createTextNode("")); return e;
   });
   const same = mk("", "same");
-  { const b = document.createElement("b"); b.textContent = "Retard des capteurs"; same.appendChild(b); const sm = document.createElement("small"); sm.textContent = "1 seule idée · 3 langues"; same.appendChild(sm); }
-  const antL = mk("Antonin", "ant");
+  { const b = document.createElement("b"); same.appendChild(b); const sm = document.createElement("small"); same.appendChild(sm); }
+  const antL = mk("", "ant");
   const show = (els, on) => els.forEach(e => e.classList.toggle("on", on));
   const place = (el, x, y) => { el.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) translate(-50%,-50%)"; };
 
@@ -552,135 +568,19 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
 
   // ---------- "Sous le capot": one living pipeline
   const pipe = $("pipe"), PL = $("plines");
-  const G = [.13, .35, .57, .91], VX = .72, VY = { vec: .18, sql: .5, graph: .82 };
-  const pdim = () => { const r = pipe.getBoundingClientRect(); return [r.width, r.height]; };
-  const psc = () => Math.max(.62, Math.min(1, pdim()[0] / 1200));
-  function put(e, fx, fy, dur) {
-    const [w, h] = pdim();
-    e.style.transition = dur ? "transform " + dur + "ms cubic-bezier(.65,0,.25,1), opacity .5s ease" : "opacity .5s ease";
-    e.style.transform = "translate(" + (fx * w).toFixed(1) + "px," + (fy * h).toFixed(1) + "px) translate(-50%,-50%) scale(" + psc().toFixed(3) + ")";
-  }
-  const mkp = (cls, tag) => { const d = document.createElement(tag || "div"); d.className = cls; pipe.appendChild(d); return d; };
-  const txt = (parent, tag, cls, t) => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = t; parent.appendChild(e); return e; };
-  const GL = ["Extraire", "Transformer", "Charger", "Utiliser"];
-  const gates = G.map((x, i) => { const g = mkp(i === 3 ? "gate last" : "gate"); g.style.left = (x * 100) + "%"; txt(g, "b", "", (i + 1) + " · " + GL[i]); txt(g, "span", "gl", ""); txt(g, "em", "", ""); return g; });
-  function note(i, t) { const em = gates[i].querySelector("em"); em.classList.remove("in"); void em.offsetWidth; em.textContent = t; em.classList.add("in"); }
-  const vaults = {};
-  [["vec", "Vecteurs", "le sens"], ["sql", "Base SQL", "les chiffres"], ["graph", "Graphe", "les liens"]].forEach(([k, t, d]) => {
-    const v = mkp("vault"); txt(v, "b", "", t); txt(v, "small", "", d); txt(v, "ul", "", ""); vaults[k] = v;
-  });
-  function store(k, t) {
-    const ul = vaults[k].querySelector("ul"), li = document.createElement("li");
-    li.textContent = t; ul.prepend(li); while (ul.children.length > 2) ul.lastChild.remove();
-    vaults[k].animate([{ borderColor: "rgba(255,106,61,.9)" }, { borderColor: "rgba(255,246,240,.14)" }], { duration: 900 });
-  }
-  function fly(k, t, fx, fy) {
-    const c = mkp("fchip"); c.textContent = t; put(c, fx, fy, 0);
-    after(40, () => { c.style.opacity = 1; put(c, VX, VY[k], 950); });
-    after(1000, () => { c.style.opacity = 0; store(k, t); });
-    after(1600, () => c.remove());
-  }
-  const PARADE = [
-    { k: "Teams", l: "Revue qualité · 21" + N + "nov. · 48" + N + "min", e: "Transcriptions via Microsoft Graph", t: "Décisions et actions extraites",
-      m: [["vec", "«" + N + "il faut un responsable" + N + "»"], ["sql", "Action PCB · sans responsable"], ["graph", "Réunion ↔ CAPA-058"]] },
-    { k: "Salesforce", l: "Distributeur Ibérie · 2 relances", e: "API Salesforce, en continu", t: "Rapproché du client dans l’ERP",
-      m: [["vec", "Notes de relance"], ["sql", "2 relances · Ana Ruiz"], ["graph", "Ibérie ↔ commande 4471"]] },
-    { k: "ERP", l: "Commande 4471 · 40" + N + "× X-Mind", e: "Copie en lecture seule, chaque heure", t: "Codes traduits, étapes datées",
-      m: [["sql", "4471 · en attente composants"], ["graph", "4471 ↔ fournisseur capteurs"]] },
-    { k: "Qualité · QMS", l: "CAPA-058 · ouverte", e: "Export du QMS, chaque nuit", t: "Données patients masquées",
-      m: [["vec", "Description du défaut PCB"], ["sql", "CAPA-058 · 9" + N + "jours"], ["graph", "CAPA-058 ↔ fournisseur"]] },
-    { k: "SharePoint & Excel", l: "Notice IFU v3.2 · Budget T4", e: "À chaque nouvelle version", t: "PDF lus, tableaux Excel en tables",
-      m: [["vec", "Notice IFU · nettoyage"], ["sql", "Budget T4 · Imagerie"], ["graph", "Notice ↔ X-Mind"]] }
-  ];
-  function runPipeline() {
-    pipe.querySelectorAll(".dcard,.fchip,.qa").forEach(e => e.remove()); PL.innerHTML = "";
-    Object.values(vaults).forEach(v => { v.querySelector("ul").innerHTML = ""; });
-    gates.forEach(g => { const em = g.querySelector("em"); em.classList.remove("in"); em.textContent = ""; });
-    Object.entries(vaults).forEach(([k, v]) => { put(v, VX, VY[k], 0); v.style.opacity = 0; });
-    pipe.classList.add("on");
-    after(700, () => Object.values(vaults).forEach(v => v.style.opacity = 1));
-    // the hero e-mail
-    const c = mkp("dcard"); txt(c, "b", "", "Outlook · Achats · 14 nov.");
-    const pp = document.createElement("p"); c.appendChild(pp);
-    [["«" + N + "Livraison des "], ["capteurs", 1], [" pour les "], ["X-Mind", 1], [" décalée au "], ["20" + N + "déc.", 1], [N + "»"]].forEach(([t, m]) => txt(pp, m ? "mark" : "span", "", t));
-    txt(c, "div", "sig", "— M." + N + "Durand, Achats · 05" + N + "56" + N + "•• •• ••");
-    txt(c, "div", "quo", "› Le 12" + N + "nov., Ana Ruiz a écrit" + N + ": …");
-    const tags = txt(c, "div", "tags", "");
-    put(c, .02, .5, 0);
-    after(800, () => { c.style.opacity = 1; put(c, G[0], .5, 1100); });
-    after(1700, () => { note(0, "Microsoft Graph · lecture seule · toutes les 5" + N + "min"); txt(tags, "span", "", "Droits" + N + ": Achats, Direction"); });
-    after(3300, () => put(c, G[1], .5, 1100));
-    after(4300, () => { c.classList.add("clean"); note(1, "Signature et citation retirées · RGPD filtré · entités repérées"); txt(tags, "span", "", "RGPD" + N + ": filtré"); });
-    after(6200, () => put(c, G[2], .5, 1000));
-    after(7200, () => {
-      note(2, "Le sens, les chiffres, les liens");
-      c.style.opacity = 0;
-      fly("vec", "«" + N + "capteurs décalés au 20" + N + "déc." + N + "»", G[2], .5);
-      after(150, () => fly("sql", "4471 · livraison → 20/12", G[2], .5));
-      after(300, () => fly("graph", "Fournisseur ↔ 4471", G[2], .5));
-    });
-    after(9200, () => {
-      c.remove();
-      const q = mkp("qa"); txt(q, "b", "", "Question · Direction");
-      txt(q, "p", "", "«" + N + "Pourquoi l’Imagerie est-elle en retard" + N + "?" + N + "»");
-      const a = txt(q, "div", "ans", "40 unités bloquées" + N + ": capteurs livrés le 20" + N + "déc., CAPA-058 à clôturer.");
-      txt(a, "small", "", "Réponse sourcée · 3 mémoires · 6" + N + "s");
-      put(q, G[3], .5, 0); q.style.opacity = 1;
-      note(3, "Retrouvé par le sens, chiffré en SQL, relié par le graphe");
-      after(700, () => {
-        const [w, h] = pdim(), sc = psc();
-        PL.setAttribute("viewBox", "0 0 " + w + " " + h);
-        ["vec", "sql", "graph"].forEach((k, n) => {
-          const x1 = VX * w + 95 * sc, y1 = VY[k] * h, x2 = G[3] * w - 115 * sc, y2 = .5 * h, len = Math.hypot(x2 - x1, y2 - y1);
-          const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
-          [["x1", x1], ["y1", y1], ["x2", x2], ["y2", y2]].forEach(([k2, v]) => l.setAttribute(k2, v.toFixed(1)));
-          l.style.strokeDasharray = len; l.style.strokeDashoffset = len; PL.appendChild(l);
-          after(60 + n * 150, () => { l.style.strokeDashoffset = 0; });
-        });
-      });
-      after(1800, () => { a.style.transition = "opacity .6s"; a.style.opacity = 1; });
-      after(3300, () => { PL.querySelectorAll("line").forEach(l => l.style.opacity = 0); });
-    });
-    // the other sources follow the same path
-    PARADE.forEach((d, i) => after(12600 + i * 1350, () => {
-      const m = mkp("dcard mini"); txt(m, "b", "", d.k); txt(m, "p", "", d.l);
-      put(m, .02, .5, 0);
-      after(40, () => { m.style.opacity = 1; put(m, G[0], .5, 900); });
-      after(800, () => note(0, d.e));
-      after(1250, () => put(m, G[1], .5, 900));
-      after(2000, () => note(1, d.t));
-      after(2450, () => put(m, G[2], .5, 800));
-      after(3200, () => { m.style.opacity = 0; d.m.forEach((x, n) => after(n * 140, () => fly(x[0], x[1], G[2], .5))); });
-      after(3900, () => m.remove());
-    }));
-  }
   // ---------- Extraire → Transformer → Charger
-  const EX0 = -450, LX0 = -215, LX1 = 95, CXS = 430, PX = -40, OX = 250, GY = [-120, -80, -40, 0, 40, 80, 120];
-  const SYS = [["Outlook", -180, 0, 3], ["Teams", -120, 1, 2], ["SharePoint", -60, 0, 2], ["Excel", 0, 2, 1], ["Salesforce", 60, 2, 1.4], ["ERP", 120, 2, 1.2], ["Qualité", 180, 2, 1]];
-  const LANES = [["Texte", "e-mails, documents", ["nettoyé", "découpé", "anonymisé"], -128],
-                 ["Conversations", "réunions Teams", ["transcrit", "décisions extraites"], 0],
-                 ["Données chiffrées", "ERP, Salesforce, Excel, qualité", ["harmonisées", "reliées entre elles"], 128]];
-  SRC.forEach(c => { const k = c.k; c.si = k.startsWith("Outlook") ? 0 : k.includes("Teams") ? 1 : (k.startsWith("SharePoint") || k.startsWith("Régl")) ? 2 : k.startsWith("Excel") ? 3 : k.startsWith("Salesforce") ? 4 : k.startsWith("ERP") ? 5 : 6; });
-  const sysL = SYS.map(s2 => mk(s2[0], "pill"));
-  const hdrL = ["1 · Extraire", "2 · Transformer", "3 · Charger"].map(t => mk(t, "hdr"));
-  const laneL = LANES.map(l => {
-    const d = document.createElement("div"); d.className = "lb lane";
-    const tt = document.createElement("div"); tt.className = "lt"; d.appendChild(tt);
-    const b = document.createElement("b"); b.textContent = l[0]; tt.appendChild(b);
-    if (l[1]) { const sm = document.createElement("small"); sm.textContent = l[1]; tt.appendChild(sm); }
-    const lc = document.createElement("div"); lc.className = "lc"; d.appendChild(lc);
-    l[2].forEach(x => { const sp = document.createElement("span"); sp.textContent = x; lc.appendChild(sp); });
-    LB.appendChild(d); return d;
-  });
-  const readyL = LANES.map(() => mk("✓ prêt pour l’IA", "ready"));
+  const EX0 = -450, CXS = 430, PX = -40, OX = 250, GY = [-120, -80, -40, 0, 40, 80, 120];
+  const SYS = C.systems.map((s2, i, a2) => [s2.name, a2.length > 1 ? -180 + 360 * i / (a2.length - 1) : 0, 0, s2.weight || 1]);
+  SRC.forEach((c, i) => { c.si = Math.max(0, SYS.findIndex(s2 => s2[0] === C.sources[i].system)); });
+  const sysL = SYS.map(() => mk("", "pill"));
+  const hdrL = [0, 1, 2].map(() => mk("", "hdr"));
   const serverL = (() => {
     const d = document.createElement("div"); d.className = "lb server";
-    const b = document.createElement("b"); b.textContent = "Serveur privé d’Acteon"; d.appendChild(b);
+    d.appendChild(document.createElement("b"));
     const sc = document.createElement("div"); sc.className = "sc"; d.appendChild(sc);
-    ["En Europe", "Isolé", "Propriété d’Acteon"].forEach(x => { const sp = document.createElement("span"); sp.textContent = x; sc.appendChild(sp); });
     LB.appendChild(d); return d;
   })();
-  const ETLL = [...sysL, ...hdrL, ...laneL, ...readyL, serverL];
+  const ETLL = [...sysL, ...hdrL, serverL];
   let etlCap = 0, etlCapT = 0, etlCubeA = 0, etlCubeOn = 0, etlOn = 0, prismA = 0, prismOn = 0;
   // Charger → Cartographie : plongée dans le cube, les données deviennent le réseau
   let zoomA = -1, zoomE = 0, zoomO = [0, 0, 0], gLab = 0, gLabT = 0, vecA = 0, gT0 = -1, gL0 = -1;
@@ -692,13 +592,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
     const g = () => (rnd() + rnd() + rnd() - 1.5) * 62;
     P.forEach(p => { p.r0 = [g(), g(), g()]; p.e = -4; });
   }
-  const prismL = mk("Nettoyées · Organisées · Sécurisées", "hdr");
+  const prismL = mk("", "hdr");
   ETLL.push(prismL);
   function setEtl() {
     const wsum = SYS.reduce((a, s2) => a + s2[3], 0);
     P.forEach(p => {
       let r = rnd() * wsum, si = 0; while (r > SYS[si][3]) { r -= SYS[si][3]; si++; }
-      p.e = -3; p.si = si; p.li = SYS[si][2]; p.et = rnd() * .3; p.ev = .0011 + rnd() * .0013;
+      p.e = -3; p.si = si; p.et = rnd() * .3; p.ev = .0011 + rnd() * .0013;
       p.hs = rnd() * .05; p.loop = rnd() < .22; p.gy = GY[Math.floor(rnd() * GY.length)]; p.my = (rnd() - .5) * 300;
       p.j = [(rnd() - .5) * 150, (rnd() - .5) * 150, (rnd() - .5) * 150, (rnd() - .5) * 14, (rnd() - .5) * 18];
     });
@@ -1003,7 +903,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
         if (labT >= 0 && gLab > .02 && !(VERT && t !== 0 && !hot)) {
           const la = gLab * Math.max(0, Math.min(1, (labT - [0, 700, 350][t] - NRANK[i] * 10) / 450));
           if (la > .01) {
-            const name = t === 0 ? L("teams")[i] : t === 1 ? PEOPLE[i - 9][0] : L("topics")[i - 24];
+            const name = t === 0 ? L("teams")[i] : t === 1 ? L("people")[i - 9] : L("topics")[i - 24];
             ctx.font = t === 0 ? "500 " + (VERT ? 11 : 12.5) + "px Geist, sans-serif" : t === 2 ? "400 " + (VERT ? 10 : 11) + "px Geist, sans-serif" : "300 " + (VERT ? 9.5 : 10.5) + "px Geist, sans-serif";
             ctx.textAlign = "center"; ctx.textBaseline = "top";
             ctx.fillStyle = hot ? "rgba(255,180,140," + la + ")" : t === 0 ? "rgba(255,246,240," + (la * .92) + ")" : t === 2 ? "rgba(255,170,130," + (la * .8) + ")" : "rgba(255,246,240," + (la * .5) + ")";
@@ -1106,6 +1006,64 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
   }
   requestAnimationFrame(frame);
 
+  // ---------- Booking: when cta.cal is set ("user/event"), the end button opens the same
+  // Cal.com dialog as mellizoai.com instead of leaving the page. cta.href stays as the plain-link fallback.
+  // Text follows the page language: resetBooking() refills the dialog after a switch.
+  let resetBooking = () => {};
+  if (C.cta.cal && typeof HTMLDialogElement === "function") {
+    const CAL_LINK = C.cta.cal, CAL_URL = "https://cal.com/" + CAL_LINK;
+    let dlg = null, calLoaded = false;
+    const NS = "http://www.w3.org/2000/svg";
+    function contours(svg) {
+      const c = [600, 690], g = document.createElementNS(NS, "g");
+      g.setAttribute("class", "focal"); g.style.transformOrigin = c[0] + "px " + c[1] + "px";
+      for (let i = 0; i < 16; i++) {
+        const rx = 46 + i * 62 + Math.pow(i, 1.6) * 6, e = document.createElementNS(NS, "ellipse");
+        [["cx", c[0] + Math.sin(i * .9) * 10], ["cy", c[1] + Math.cos(i * .7) * 6], ["rx", rx], ["ry", rx * .46], ["stroke-width", i < 3 ? 1.3 : 1], ["stroke-opacity", Math.max(.06, .32 - i * .017)]].forEach(([k, v]) => e.setAttribute(k, v));
+        (i < 4 ? g : svg).appendChild(e);
+      }
+      svg.appendChild(g);
+    }
+    function build() {
+      dlg = document.createElement("dialog"); dlg.className = "book"; dlg.setAttribute("aria-labelledby", "book-title");
+      dlg.innerHTML = '<aside class="book-panel"><svg class="contours" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>' +
+        '<span class="logo"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="8" cy="11" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="14" cy="11" r="6.6" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="1.4"/></svg>Mellizo</span>' +
+        '<div class="book-intro"><p class="label bmono" data-k="intro"></p><h2 class="book-title" id="book-title" data-k="title"></h2><p class="book-sub" data-k="sub"></p><ol class="book-points"></ol></div>' +
+        '<p class="book-foot bmono" data-k="foot"></p></aside>' +
+        '<div class="book-main"><div class="book-bar"><p class="label bmono" data-k="pick"></p>' +
+        '<button type="button" class="book-close"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="1.6"/></svg></button></div>' +
+        '<div class="book-body"><div class="book-loading bmono"><span data-k="loading"></span><a target="_blank" rel="noopener" data-k="open"></a></div><div class="book-cal" id="book-cal"></div></div></div>';
+      fill();
+      dlg.querySelector(".book-loading a").href = CAL_URL;
+      const cb = dlg.querySelector(".book-close");
+      contours(dlg.querySelector(".contours"));
+      cb.addEventListener("click", () => dlg.close());
+      dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+      document.body.appendChild(dlg);
+    }
+    function fill() {
+      const B = L("booking");
+      dlg.querySelectorAll("[data-k]").forEach(e => { e.textContent = B[e.dataset.k]; });
+      const ol = dlg.querySelector(".book-points"); ol.textContent = "";
+      B.points.forEach((x, i) => { const li = document.createElement("li"), n = document.createElement("span"), tx = document.createElement("span"); n.className = "bmono"; n.textContent = "0" + (i + 1); tx.textContent = x; li.append(n, tx); ol.appendChild(li); });
+      const cb = dlg.querySelector(".book-close"); cb.setAttribute("aria-label", B.close); cb.title = B.close;
+    }
+    resetBooking = () => { if (dlg) fill(); };
+    function loadCal() {
+      if (calLoaded) return; calLoaded = true;
+      // if the calendar hasn't appeared after a few seconds, offer the direct link
+      setTimeout(() => { if (!dlg.classList.contains("is-loaded")) dlg.classList.add("is-slow"); }, 6000);
+      (function (W2, A, L) { const p = (a, ar) => { a.q.push(ar); }; const d = W2.document; W2.Cal = W2.Cal || function () { const cal = W2.Cal, ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; const sc = d.head.appendChild(d.createElement("script")); sc.src = A; sc.onerror = () => dlg.classList.add("is-slow"); cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }, namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+      Cal("init", "mellizo", { origin: "https://cal.com" });
+      Cal.ns.mellizo("inline", { elementOrSelector: "#book-cal", calLink: CAL_LINK, config: { layout: "month_view", theme: "dark" } });
+      Cal.ns.mellizo("ui", { theme: "dark", hideEventTypeDetails: true, layout: "month_view",
+        cssVarsPerTheme: { dark: { "cal-brand": "#ff9157", "cal-brand-emphasis": "#ffa673", "cal-brand-text": "#0f0e0c", "cal-bg": "#181715", "cal-bg-muted": "#1f1d1a", "cal-bg-emphasis": "#24221f" } } });
+      Cal.ns.mellizo("on", { action: "linkReady", callback: () => dlg.classList.add("is-loaded") });
+    }
+    $("cta").href = CAL_URL;
+    $("cta").addEventListener("click", e => { e.preventDefault(); if (!dlg) build(); loadCal(); dlg.showModal(); });
+  }
+
   // ---------- Appliquer la langue à tout ce qui est affiché
   function applyLang() {
     const lp = (el, k) => { el.setAttribute("aria-label", k); el.title = k; };
@@ -1114,15 +1072,20 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
     $("end-h").textContent = L("end"); $("ctaT").textContent = L("cta"); $("replay").textContent = L("replay");
     lp($("rew"), L("rew")); lp($("skip"), L("skip")); lp($("pause"), playing || !filmOn ? L("pause") : L("resume"));
     $("who").textContent = L("who"); $("meta").textContent = L("meta");
-    $("lang").setAttribute("aria-label", L("langL"));
-    $("lang").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === LANG)));
+    $("hint").textContent = L("hint");
+    if ($("lang")) {
+      $("lang").setAttribute("aria-label", L("langL"));
+      $("lang").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === LANG)));
+    }
     SRC.forEach((c, i) => { c.el.firstChild.textContent = L("src")[i][0]; c.el.lastChild.textContent = L("src")[i][1]; c.w = 0; });
     sysL.forEach((e, i) => e.textContent = L("sys")[i]);
     hdrL.forEach((e, i) => e.textContent = L("hdr")[i]);
     prismL.textContent = L("prism"); cubeL.textContent = L("cube");
     serverL.querySelector("b").textContent = L("server");
-    serverL.querySelectorAll(".sc span").forEach((e, i) => e.textContent = L("chipsS")[i]);
-    nodeL.forEach((e, i) => e.textContent = L("nodes")[i]);
+    { const sc = serverL.querySelector(".sc"); sc.textContent = ""; L("chipsS").forEach(x => { const sp = document.createElement("span"); sp.textContent = x; sc.appendChild(sp); }); }
+    phr.forEach((e, i) => { e.firstChild.textContent = L("phr")[i][0]; e.lastChild.textContent = L("phr")[i][1]; });
+    antL.textContent = L("twin");
+    resetBooking();
     clL.forEach((e, i) => e.textContent = L("cl")[i]);
     same.querySelector("b").textContent = L("same")[0]; same.querySelector("small").textContent = L("same")[1];
     Q = L("q"); ANS = L("ans"); CHIPS = L("chips");
@@ -1137,7 +1100,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offse
     // en plein film : on reprend la scène en cours dans la nouvelle langue
     if (filmOn && !ended) { const starts = SCENES.map(([t]) => t); let i = 0; starts.forEach((t, k) => { if (t <= T) i = k; }); seek(starts[i]); }
   }
-  $("lang").addEventListener("click", e => { const b = e.target.closest("button[data-l]"); if (b) setLang(b.dataset.l); });
+  if ($("lang")) $("lang").addEventListener("click", e => { const b = e.target.closest("button[data-l]"); if (b) setLang(b.dataset.l); });
   $("start").addEventListener("click", () => {
     $("title").classList.add("gone");
     setTimeout(() => { $("title").hidden = true; }, 1000);

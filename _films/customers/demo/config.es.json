@@ -1,0 +1,288 @@
+{
+  "slug": "demo",
+  "lang": "es",
+  "company": "tu empresa",
+  "twin": "Mellizo",
+  "pageTitle": "Mellizo · ¿Y si tu empresa supiera todo lo que sabe?",
+  "description": "Un video de un minuto: los datos de tu empresa, conectados en una IA privada que responde con fuentes.",
+  "logo": null,
+  "headline": "¿Y si tu empresa supiera todo lo que sabe?",
+  "endHeadline": "Una empresa que sabe todo lo que sabe.",
+  "cta": {
+    "label": "Construyamos el tuyo",
+    "href": "https://cal.com/tomas-ploquin-ebghp6/20min",
+    "cal": "tomas-ploquin-ebghp6/20min"
+  },
+  "booking": {
+    "intro": "Llamada inicial · 20 min",
+    "title": "Agenda una llamada con Mellizo",
+    "sub": "Habla directo con los ingenieros que lo construirían.",
+    "points": [
+      "Cómo funciona hoy tu operación",
+      "Dónde la IA rinde primero",
+      "Cómo sería un primer sprint"
+    ],
+    "foot": "20 min · Videollamada",
+    "pick": "Elige un horario",
+    "close": "Cerrar",
+    "loading": "Cargando calendario…",
+    "open": "Abrir el calendario ↗"
+  },
+  "ui": {
+    "play": "Reproducir el video",
+    "hint": "Un video de un minuto",
+    "filmLabel": "Video: cómo funciona Mellizo",
+    "rewind": "Retroceder",
+    "pause": "Pausa",
+    "resume": "Reproducir",
+    "skip": "Ir al final",
+    "replay": "Ver de nuevo",
+    "language": "Idioma"
+  },
+  "systems": [
+    {
+      "name": "Outlook",
+      "weight": 3
+    },
+    {
+      "name": "Teams",
+      "weight": 2
+    },
+    {
+      "name": "SharePoint",
+      "weight": 2
+    },
+    {
+      "name": "Excel",
+      "weight": 1
+    },
+    {
+      "name": "CRM",
+      "weight": 1.4
+    },
+    {
+      "name": "ERP",
+      "weight": 1.2
+    },
+    {
+      "name": "Tickets",
+      "weight": 1
+    }
+  ],
+  "sources": [
+    {
+      "label": "Outlook · Compras",
+      "text": "« Entrega de sensores aplazada al 20 de dic. »",
+      "system": "Outlook"
+    },
+    {
+      "label": "Reunión de Teams",
+      "text": "Revisión de calidad · 21 nov. · 48 min",
+      "system": "Teams"
+    },
+    {
+      "label": "ERP",
+      "text": "Pedido 4471 · 40 × Serie Pro · Iberia",
+      "system": "ERP"
+    },
+    {
+      "label": "CRM",
+      "text": "Distribuidor Iberia · 2 seguimientos",
+      "system": "CRM"
+    },
+    {
+      "label": "Calidad · tickets",
+      "text": "NC-058 · PCB del proveedor · abierto",
+      "system": "Tickets"
+    },
+    {
+      "label": "SharePoint",
+      "text": "Contrato marco de proveedor v3.2",
+      "system": "SharePoint"
+    },
+    {
+      "label": "Excel",
+      "text": "Presupuesto T4 · Sur de Europa",
+      "system": "Excel"
+    },
+    {
+      "label": "Outlook · Ventas",
+      "text": "« Seguimos sin confirmación escrita… »",
+      "system": "Outlook"
+    },
+    {
+      "label": "Legal",
+      "text": "Penalizaciones por retraso · cláusula 7.2",
+      "system": "SharePoint"
+    },
+    {
+      "label": "Chat de Teams",
+      "text": "« ¿Quién aprueba al segundo proveedor? »",
+      "system": "Teams"
+    }
+  ],
+  "etl": {
+    "headers": [
+      "1 · Extraer",
+      "2 · Transformar",
+      "3 · Cargar"
+    ],
+    "prism": "Limpios · Vinculados · Protegidos",
+    "server": "Tu servidor privado",
+    "serverTags": [
+      "Aislado",
+      "Es tuyo"
+    ]
+  },
+  "map": {
+    "_hotPath": "topics[0] → people[3] → topics[1] → topics[2] → topics[3]. people[j] sits in team [0,1,1,2,2,3,3,4,4,5,5,6,7,8,8][j].",
+    "teams": [
+      "Dirección",
+      "Ventas",
+      "Compras",
+      "Operaciones",
+      "Calidad",
+      "Producto",
+      "Legal",
+      "Finanzas",
+      "Atención al cliente"
+    ],
+    "people": [
+      "Marta D.",
+      "Inés L.",
+      "Pablo G.",
+      "Claire M.",
+      "Hugo B.",
+      "Sami K.",
+      "Lea P.",
+      "Julián R.",
+      "Nora T.",
+      "Yanis F.",
+      "Emma C.",
+      "Sofía V.",
+      "Tomás A.",
+      "Lucas H.",
+      "Maya S."
+    ],
+    "topics": [
+      "Proveedor de sensores",
+      "Pedido 4471",
+      "NC-058",
+      "Segundo proveedor",
+      "Presupuesto T4",
+      "Europa del Sur",
+      "Distribuidor Iberia",
+      "Serie Pro",
+      "Contrato marco",
+      "Penalizaciones",
+      "Revisión de calidad"
+    ]
+  },
+  "meaning": {
+    "clusters": [
+      "Retrasos de proveedores",
+      "Compromisos con clientes",
+      "Incidencias de calidad",
+      "Precios y competencia",
+      "Contratos y cumplimiento",
+      "Presupuesto y finanzas",
+      "Procedimientos y formación"
+    ],
+    "phrases": [
+      [
+        "FR",
+        "« Les capteurs arrivent en retard »"
+      ],
+      [
+        "EN",
+        "“Sensor delivery is delayed”"
+      ],
+      [
+        "ES",
+        "« Retraso en los sensores »"
+      ]
+    ],
+    "same": "Retraso de sensores",
+    "sameNote": "1 sola idea · 3 idiomas"
+  },
+  "scenes": {
+    "intro": {
+      "kicker": "Hoy",
+      "line": "El conocimiento de tu empresa está en todas partes. Y en ninguna.",
+      "sub": "Correos, reuniones, documentos, hojas de cálculo, CRM, ERP, tickets: sistemas que no se hablan entre sí."
+    },
+    "extract": {
+      "kicker": "01 · Extraer",
+      "line": "Nos conectamos a todos tus sistemas.",
+      "sub": "Microsoft 365, Google Workspace, CRM, ERP, tickets. Solo lectura."
+    },
+    "transform": {
+      "kicker": "02 · Transformar",
+      "line": "Tus datos se limpian, se vinculan y se protegen.",
+      "sub": ""
+    },
+    "load": {
+      "kicker": "03 · Cargar",
+      "line": "Y se cargan en un servidor privado que es tuyo.",
+      "sub": ""
+    },
+    "map": {
+      "kicker": "04 · Mapa de la empresa",
+      "line": "En tu servidor, todo está conectado: equipos, personas, proyectos.",
+      "sub": "Quién hace qué, con quién y sobre qué tema."
+    },
+    "meaning": {
+      "kicker": "05 · Mapa de significados",
+      "line": "Cada dato se ordena por su significado.",
+      "sub": "La misma idea, en cualquier idioma, en el mismo lugar."
+    },
+    "twin": {
+      "kicker": "06 · Tu Mellizo",
+      "line": "Todo converge en una sola mente.",
+      "sub": "El gemelo de tu empresa: toda su memoria, lista para ayudarte."
+    },
+    "ask": {
+      "kicker": "Con Mellizo",
+      "line": "Pregúntale lo que quieras.",
+      "sub": ""
+    }
+  },
+  "ask": {
+    "persona": "Dirección general",
+    "question": "¿Por qué el Sur de Europa va atrasado en el presupuesto del T4?",
+    "thinking": [
+      "Entender la pregunta · Sur de Europa, desfase, T4",
+      "Buscar por significado · correos y reuniones",
+      "Seguir los vínculos · proveedor → pedido → ticket",
+      "Verificar las cifras · consulta SQL en el ERP",
+      "Redactar la respuesta, con fuentes"
+    ],
+    "snippets": [
+      {
+        "label": "Vectores · correo de Compras",
+        "text": "« Entrega de sensores aplazada al 20 de dic. »"
+      },
+      {
+        "label": "Vectores · reunión de Teams",
+        "text": "« Alguien tiene que hacerse cargo del PCB. »"
+      },
+      {
+        "label": "Grafo · vínculos",
+        "text": "Proveedor de sensores → Pedido 4471 → NC-058"
+      },
+      {
+        "label": "Base SQL · ERP",
+        "text": "40 unidades bloqueadas · Iberia 26 · DACH 14",
+        "code": "estado = 'en espera de componentes'"
+      }
+    ],
+    "answer": "Un proveedor de sensores aplazó sus entregas al 20 de diciembre [1]: 40 unidades Serie Pro están bloqueadas, sobre todo en Iberia [4]. El proveedor alterno espera el cierre del ticket NC-058 [3], que todavía no tiene responsable [2]. Te sugiero priorizar su calificación esta semana.",
+    "citations": [
+      "Correo de Compras · 14 nov.",
+      "Reunión de Teams · 21 nov.",
+      "Grafo · NC-058",
+      "ERP · consulta SQL"
+    ],
+    "meta": "Mellizo · 4 fuentes · 3 memorias · respuesta en 6 s"
+  }
+}

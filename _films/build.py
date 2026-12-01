@@ -7,8 +7,8 @@
   python3 _films/build.py --new loreal --from acteon
   python3 _films/build.py acteon --out /tmp/preview
 
-A folder may hold extra languages as config.<lang>.json next to config.json:
-config.json builds <slug>/, config.es.json builds <slug>/es/, and every page gets a language switch.
+A folder may hold extra languages as config.<lang>.json next to config.json. They are all embedded in
+<slug>/index.html, which gets a language switch; <slug>/<lang>/ redirects to <slug>/?lang=<lang>.
 
 No dependencies (stdlib only). The site root is the folder that contains _films/.
 """
@@ -22,8 +22,10 @@ NBSP = " "
 
 # Fixed-size lists: the film's layout has exactly this many slots.
 COUNTS = {
-    ("map", "nodes"): 9,
-    ("meaning", "clusters"): 5,
+    ("map", "teams"): 9,
+    ("map", "people"): 15,
+    ("map", "topics"): 11,
+    ("meaning", "clusters"): 7,
     ("meaning", "phrases"): 3,
     ("sources",): 10,
     ("ask", "snippets"): 4,
@@ -124,58 +126,72 @@ def configs(slug):
     return out
 
 
-def lang_switch(langs, here):
-    """Links between the language versions: default at <slug>/, others at <slug>/<lang>/."""
+def lang_switch(langs, label):
+    """Buttons that switch the page language in place (only when there are 2+ languages)."""
     if len(langs) < 2:
         return ""
-    default = langs[0]
+    btns = "".join(f'<button type="button" data-l="{l}" lang="{l}">{l.upper()}</button>' for l in langs)
+    return f'<div class="lang" role="group" aria-label="{html.escape(label, quote=True)}" id="lang">{btns}</div>'
 
-    def href(to):
-        up = "" if here == default else "../"
-        down = "" if to == default else to + "/"
-        return (up + down) or "./"
-    links = "".join(
-        f'<a href="{href(l)}" lang="{l}"' + (' aria-current="true"' if l == here else "") + f">{l.upper()}</a>"
-        for l in langs)
-    return f'<nav class="lang" aria-label="Language">{links}</nav>'
+
+REDIRECT = """<!doctype html>
+<html lang="{lang}"><head><meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>{title}</title>
+<link rel="canonical" href="../?lang={lang}">
+<meta http-equiv="refresh" content="0; url=../?lang={lang}">
+<script>location.replace("../?lang={lang}" + location.hash);</script>
+</head><body><a href="../?lang={lang}">{title}</a></body></html>
+"""
+
+
+def load(slug, lang, path, ref=None):
+    cfg = json.loads(path.read_text(encoding="utf-8"))
+    errs = validate(cfg)
+    if cfg.get("lang") != lang:
+        errs.append(f'{path.name} says "lang": "{cfg.get("lang")}" but its file name says {lang}')
+    if ref is not None and not errs:
+        # the scene layout comes from the default language: same systems, same source→system links
+        if len(cfg["systems"]) != len(ref["systems"]):
+            errs.append(f"systems must have the same {len(ref['systems'])} entries, in the same order, as config.json")
+        else:
+            rn = {s["name"]: i for i, s in enumerate(ref["systems"])}
+            mine = {s["name"]: i for i, s in enumerate(cfg["systems"])}
+            for i, (a, b) in enumerate(zip(cfg["sources"], ref["sources"])):
+                if mine[a["system"]] != rn[b["system"]]:
+                    errs.append(f"sources[{i}] belongs to a different system than in config.json")
+    if errs:
+        sys.exit(f"[{slug}/{path.name}] config errors:\n  - " + "\n  - ".join(errs))
+    return walk(cfg, cfg["lang"])
 
 
 def render(slug, out_root):
     cdir = CUSTOMERS / slug
     variants = configs(slug)
     langs = [l for l, _ in variants]
+    cfgs = {}
     for lang, path in variants:
-        render_one(slug, cdir, path, lang, langs, out_root)
-
-
-def render_one(slug, cdir, path, lang, langs, out_root):
-    cfg = json.loads(path.read_text(encoding="utf-8"))
-    errs = validate(cfg)
-    if cfg.get("lang") != lang:
-        errs.append(f'{path.name} says "lang": "{cfg.get("lang")}" but its file name says {lang}')
-    if errs:
-        sys.exit(f"[{slug}/{path.name}] config errors:\n  - " + "\n  - ".join(errs))
-    cfg = walk(cfg, cfg["lang"])
+        cfgs[lang] = load(slug, lang, path, ref=cfgs.get(langs[0]))
+    cfg = cfgs[langs[0]]  # the default language fills the static HTML; the script swaps in the others
 
     page = (HERE / "template.html").read_text(encoding="utf-8")
     # <!--@if key--> … <!--@endif--> keeps its content only when the config has that key set
     page = re.sub(r"<!--@if ([\w.]+)-->(.*?)<!--@endif-->",
                   lambda m: m.group(2) if has(cfg, m.group(1).split(".")) else "", page, flags=re.S)
     assert page.count("<!--@LANGS@-->") == 1
-    page = page.replace("<!--@LANGS@-->", lang_switch(langs, lang))
+    page = page.replace("<!--@LANGS@-->", lang_switch(langs, cfg["ui"].get("language", "Language")))
 
     def sub(m):
         val = get(cfg, m.group(1).split("."))
         return html.escape(str(val), quote=True)
     page = re.sub(r"\{\{([\w.]+)\}\}", sub, page)
 
-    blob = json.dumps(cfg, ensure_ascii=False).replace("</", "<\\/")
+    data = {"default": langs[0], "detect": bool(cfg.get("detectLanguage")), "langs": cfgs}
+    blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     assert page.count("/*@CONFIG@*/null") == 1
     page = page.replace("/*@CONFIG@*/null", blob)
 
     out = out_root / cfg["slug"]
-    if lang != langs[0]:
-        out = out / lang
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(page, encoding="utf-8")
     if cfg["logo"]:
@@ -183,7 +199,11 @@ def render_one(slug, cdir, path, lang, langs, out_root):
         if not logo.exists():
             sys.exit(f"[{slug}] logo not found: {logo}")
         shutil.copy2(logo, out / logo.name)
-    print(f"built {out / 'index.html'}")
+    print(f"built {out / 'index.html'} ({', '.join(langs)})")
+    for lang in langs[1:]:  # short links such as /demo/es/
+        (out / lang).mkdir(exist_ok=True)
+        (out / lang / "index.html").write_text(
+            REDIRECT.format(lang=lang, title=html.escape(cfgs[lang]["pageTitle"])), encoding="utf-8")
 
 
 def scaffold(slug, base=DEFAULT_BASE):

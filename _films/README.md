@@ -7,8 +7,8 @@ _films/
   template.html                      the film (animation, layout, styles, booking widget), shared by every page
   build.py                           fills the template from a config (Python 3, no dependencies)
   customers/demo/config.json         the generic Mellizo demo (English): the master every new customer starts from
-  customers/demo/config.es.json      … the same demo in Spanish  -> /demo/es/
-  customers/demo/config.fr.json      … and in French             -> /demo/fr/
+  customers/demo/config.es.json      … the same demo in Spanish  (same page, /demo/?lang=es)
+  customers/demo/config.fr.json      … and in French             (same page, /demo/?lang=fr)
   customers/<slug>/config.json       everything specific to one customer
   customers/<slug>/<logo>.png        their logo (light-on-dark, ~28px tall when shown)
 ```
@@ -36,7 +36,9 @@ Rebuild every page after a template change: `python3 _films/build.py --all`. Pre
 
 ## Languages
 
-`config.json` is the default page at `/<slug>/`. Each `config.<lang>.json` next to it builds `/<slug>/<lang>/`, and every version gets an EN · ES · FR style switch in the top-right corner. Each file is a complete config, and its `"lang"` must match its file name. A folder with only `config.json` gets no switch.
+All languages of a customer live in one page, `/<slug>/`. `config.json` is the default language; each `config.<lang>.json` next to it adds one, and the page gets a FR · EN style switch in the top-right corner that changes language without restarting the film. `?lang=es` opens a given language, and `/<slug>/es/` is a short link that redirects there. Set `"detectLanguage": true` in `config.json` to open the page in the visitor's browser language when it is one of yours (the generic demo does this).
+
+Each file is a complete config, and its `"lang"` must match its file name. The animation layout comes from `config.json`, so every language must list the same `systems` in the same order, with each source pointing at the same system. A folder with only `config.json` gets no switch.
 
 ## What goes in config.json
 
@@ -48,12 +50,13 @@ Rebuild every page after a template change: `python3 _films/build.py --all`. Pre
 | `headline`, `endHeadline`, `cta` | Title card, end card, booking button (`label` + `href`) |
 | `cta.cal` | Optional. A Cal.com event such as `"tomas-ploquin-ebghp6/20min"`: the button then opens the same booking dialog as the landing page. Needs `booking` |
 | `booking` | Text of the booking dialog: `intro`, `title`, `sub`, `points` (3), `foot`, `pick`, `close`, `loading`, `open` |
-| `ui` | Button labels / aria labels. `ui.hint` is optional (small line under the play button) |
+| `ui` | Button labels / aria labels. `ui.hint` is optional (small line under the play button); `ui.language` names the language switch |
+| `detectLanguage` | Optional, in `config.json` only. Open in the visitor's browser language |
 | `systems` | 2–9 tools they use, shown in the Extract scene. `weight` = how much data flows from it |
 | `sources` | **10** floating snippets in the opening scene. `system` must match a `systems[].name` |
-| `etl` | 3 step headers, the prism caption, private-server name + its tags |
-| `map.nodes` | **9** departments for the company map. Slots 0→1→3→5→6 light up as the "hot path" |
-| `meaning` | **5** topic clusters, **3** same-idea phrases in 3 languages, the merged label |
+| `etl` | 3 step headers, the prism caption, private-server name + its tags (any number). `etl.cube` optional: the label on the server cube, if different from the server name |
+| `map` | The company map: **9** `teams`, **15** `people` (initials style, e.g. "Claire M."), **11** `topics`. Person *j* sits in team `[0,1,1,2,2,3,3,4,4,5,5,6,7,8,8][j]`. The "hot path" that lights up is topic 0 → person 3 → topics 1 → 2 → 3, so make those the story of the demo question |
+| `meaning` | **7** topic clusters, **3** same-idea phrases in 3 languages, the merged label |
 | `scenes` | Kicker / line / sub-line for the 8 scenes: intro, extract, transform, load, map, meaning, twin, ask |
 | `ask` | The demo question, **5** thinking steps, **4** source snippets, the answer citing `[1]`–`[4]`, **4** citation chips, meta line |
 
